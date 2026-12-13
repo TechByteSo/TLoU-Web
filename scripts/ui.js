@@ -3,15 +3,21 @@
   const placeholder = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#222"/><text x="50%" y="50%" fill="#ccc" text-anchor="middle" font-size="24">Изображение недоступно</text></svg>');
 
   function imageFallback(image) {
-    function recover() {
-      const picture = image.closest('picture');
-      if (picture?.querySelector('source')) {
-        picture.querySelectorAll('source').forEach(source => source.remove());
-        image.src = image.getAttribute('src');
-      } else if (image.src !== placeholder) {
-        image.removeAttribute('srcset');
-        image.src = placeholder;
-      }
+    let recoveryStarted = false;
+    async function recover() {
+      if (recoveryStarted || image.src === placeholder) return;
+      recoveryStarted = true;
+      // Decode JPEG once: stale errors from the old picture source cannot skip it.
+      const candidate = new Image();
+      candidate.src = image.getAttribute('src') || placeholder;
+      let replacement = placeholder;
+      try {
+        await candidate.decode();
+        replacement = candidate.src;
+      } catch { /* The local placeholder covers a failed JPEG as well. */ }
+      image.closest('picture')?.querySelectorAll('source').forEach(source => source.remove());
+      image.removeAttribute('srcset');
+      image.src = replacement;
     }
     image.addEventListener('error', recover);
     // Cached failures can occur before DOMContentLoaded installs the listener.

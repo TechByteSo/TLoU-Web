@@ -142,9 +142,20 @@ test('gallery requests only selected full-size image and neighbours', async ({ p
 
 test('failed WebP uses JPEG, then a local placeholder if both fail', async ({ page }) => {
   await page.route('**/optimized/gallery/1-*.webp', route => route.abort());
-  await page.goto('gallery.html');
+  let releaseJPEG;
+  let requestedJPEG;
+  const gate = new Promise(resolve => { releaseJPEG = resolve; });
+  const requested = new Promise(resolve => { requestedJPEG = resolve; });
+  await page.route('**/optimized/gallery/1-*.jpg', async route => { requestedJPEG(); await gate; await route.continue(); });
   const image = page.locator('.gallery-card img').first();
-  await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0 && img.currentSrc.endsWith('.jpg'))).toBe(true);
+  try {
+    await page.goto('gallery.html', { waitUntil: 'domcontentloaded' });
+    await requested;
+    // A cached source failure and its queued error can arrive during JPEG loading.
+    await image.evaluate(img => img.dispatchEvent(new Event('error')));
+    releaseJPEG();
+    await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0 && img.currentSrc.endsWith('.jpg'))).toBe(true);
+  } finally { releaseJPEG(); }
   await page.route('**/optimized/gallery/1-*.jpg', route => route.abort());
   await page.reload();
   await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0 && img.currentSrc.startsWith('data:image/svg+xml'))).toBe(true);
