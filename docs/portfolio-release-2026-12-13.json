@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "scope": "Local production build after responsive image framing fixes",
+  "scope": "Local production build with restored author character screenshots and centered introduction",
   "lighthouseVersion": "13.8.0",
   "settings": {
     "output": [
@@ -63,17 +63,16 @@
   "tests": {
     "source": 52,
     "dist": 52,
+    "ciLinux": 52,
+    "live": 52,
     "browsers": [
       "Chromium",
       "Firefox"
-    ],
-    "sourceFallbackRegression": 2,
-    "ciLinux": 52,
-    "live": 52
+    ]
   },
   "images": {
-    "authorScreenshots": 15,
-    "officialSourceAssets": 15,
+    "authorScreenshots": 26,
+    "officialSourceAssets": 4,
     "reviewedHeroViewports": [
       [
         320,
@@ -124,6 +123,10 @@
         900
       ],
       [
+        1669,
+        960
+      ],
+      [
         1920,
         1080
       ],
@@ -138,26 +141,20 @@
       [
         3840,
         2160
+      ],
+      [
+        3840,
+        600
       ]
     ],
-    "reviewedCharacterFrames": 11
+    "reviewedCharacterFrames": 11,
+    "authorCharacterScreenshots": 11,
+    "authorGalleryScreenshots": 15,
+    "originalCharactersMatchGitCommit": "b23ba98"
   },
   "runs": [
     {
-      "time": "2026-12-13T18:58:39.604Z",
-      "scores": {
-        "performance": 98,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lcp": 2415,
-      "cls": 0.00469288189343731,
-      "tbt": 0,
-      "bytes": 538899
-    },
-    {
-      "time": "2026-12-13T18:58:47.210Z",
+      "time": "2026-12-13T19:29:14.177Z",
       "scores": {
         "performance": 98,
         "accessibility": 100,
@@ -167,10 +164,10 @@
       "lcp": 2415,
       "cls": 0.003304154997054607,
       "tbt": 0,
-      "bytes": 538899
+      "bytes": 540087
     },
     {
-      "time": "2026-12-13T18:58:54.784Z",
+      "time": "2026-12-13T19:29:21.460Z",
       "scores": {
         "performance": 98,
         "accessibility": 100,
@@ -180,13 +177,26 @@
       "lcp": 2415,
       "cls": 0.003304154997054607,
       "tbt": 0,
-      "bytes": 538899
+      "bytes": 540087
+    },
+    {
+      "time": "2026-12-13T19:29:29.002Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp": 2415,
+      "cls": 0.003304154997054607,
+      "tbt": 0,
+      "bytes": 540087
     }
   ],
-  "applicationCommit": "240a8ade6b0303feb28f3b62535d00b1af96623b",
+  "applicationCommit": "0f8b4608de41ac12e5ca89049a833950243f3c6f",
   "deployment": {
     "status": "success",
     "url": "https://techbyteso.github.io/TLoU-Web/",
-    "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49150499726"
+    "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49153454113"
   }
 }

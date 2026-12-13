@@ -1,235 +1,540 @@
 {
-  "date": "2026-12-13T19:13:27.230Z",
+  "date": "2026-12-13T19:39:16.429Z",
   "base": "https://techbyteso.github.io/TLoU-Web/",
-  "applicationCommit": "240a8ade6b0303feb28f3b62535d00b1af96623b",
-  "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49150499726",
-  "pages": [
+  "applicationCommit": "0f8b4608de41ac12e5ca89049a833950243f3c6f",
+  "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49153454113",
+  "assets": [
     {
-      "name": "index.html",
+      "path": "404.html",
       "status": 200,
-      "canonical": "https://techbyteso.github.io/TLoU-Web/",
-      "ogImage": "https://techbyteso.github.io/TLoU-Web/images/optimized/background/intro-1920.webp",
-      "ogStatus": 200,
-      "ogType": "image/webp",
-      "scripts": [
-        {
-          "src": "scripts/ui.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/menu.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/scroll.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/UpArrow.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/page-transitions.min.js",
-          "status": 200,
-          "matchesLocal": true
-        }
-      ],
-      "styles": [
-        {
-          "src": "styles/style.min.css",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "styles/stylemain.min.css",
-          "status": 200,
-          "matchesLocal": true
-        }
-      ]
+      "bytes": 6432,
+      "matchesLocal": true,
+      "comparison": "sha256-after-normalizing-line-endings"
     },
     {
-      "name": "characters.html",
+      "path": "characters.html",
       "status": 200,
-      "canonical": "https://techbyteso.github.io/TLoU-Web/characters.html",
-      "ogImage": "https://techbyteso.github.io/TLoU-Web/images/optimized/characters/Joel1-800.webp",
-      "ogStatus": 200,
-      "ogType": "image/webp",
-      "scripts": [
-        {
-          "src": "scripts/ui.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/menu.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/characters.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/page-transitions.min.js",
-          "status": 200,
-          "matchesLocal": true
-        }
-      ],
-      "styles": [
-        {
-          "src": "styles/style.min.css",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "styles/stylecharacters.min.css",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "styles/modal.min.css",
-          "status": 200,
-          "matchesLocal": true
-        }
-      ]
+      "bytes": 7272,
+      "matchesLocal": true,
+      "comparison": "sha256-after-normalizing-line-endings"
     },
-    {
-      "name": "gallery.html",
-      "status": 200,
-      "canonical": "https://techbyteso.github.io/TLoU-Web/gallery.html",
-      "ogImage": "https://techbyteso.github.io/TLoU-Web/images/optimized/gallery/1-1600.webp",
-      "ogStatus": 200,
-      "ogType": "image/webp",
-      "scripts": [
-        {
-          "src": "scripts/ui.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/menu.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/gallery.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/UpArrow.min.js",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "scripts/page-transitions.min.js",
-          "status": 200,
-          "matchesLocal": true
-        }
-      ],
-      "styles": [
-        {
-          "src": "styles/style.min.css",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "styles/stylegallery.min.css",
-          "status": 200,
-          "matchesLocal": true
-        },
-        {
-          "src": "styles/modal.min.css",
-          "status": 200,
-          "matchesLocal": true
-        }
-      ]
-    }
-  ],
-  "images": [
-    {
-      "src": "images/optimized/background/intro-1920.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/background/intro-800.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/background/intro-mobile-800.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/index/story-1200.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/index/gameplay-1200.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/characters/Joel1-400.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/characters/Joel1-800.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/characters/Ellie1-400.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/characters/Ellie1-800.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/characters/Tommy1-400.webp",
-      "status": 200,
-      "matchesLocal": true
-    },
-    {
-      "src": "images/optimized/characters/Tommy1-800.webp",
-      "status": 200,
-      "matchesLocal": true
-    }
-  ],
-  "specialRoutes": [
     {
       "path": "favicon.svg",
       "status": 200,
-      "contentType": "image/svg+xml"
+      "bytes": 449,
+      "matchesLocal": true,
+      "comparison": "sha256-after-normalizing-line-endings"
+    },
+    {
+      "path": "gallery.html",
+      "status": 200,
+      "bytes": 15274,
+      "matchesLocal": true,
+      "comparison": "sha256-after-normalizing-line-endings"
+    },
+    {
+      "path": "images/optimized/background/intro-1920.jpg",
+      "status": 200,
+      "bytes": 245444,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/background/intro-1920.webp",
+      "status": 200,
+      "bytes": 215840,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/background/intro-800.jpg",
+      "status": 200,
+      "bytes": 52604,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/background/intro-800.webp",
+      "status": 200,
+      "bytes": 46262,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/background/intro-mobile-800.jpg",
+      "status": 200,
+      "bytes": 74249,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/background/intro-mobile-800.webp",
+      "status": 200,
+      "bytes": 65412,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie1-400.jpg",
+      "status": 200,
+      "bytes": 8490,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie1-400.webp",
+      "status": 200,
+      "bytes": 6542,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie1-800.jpg",
+      "status": 200,
+      "bytes": 31914,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie1-800.webp",
+      "status": 200,
+      "bytes": 20892,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie2-400.jpg",
+      "status": 200,
+      "bytes": 12828,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie2-400.webp",
+      "status": 200,
+      "bytes": 11836,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie2-800.jpg",
+      "status": 200,
+      "bytes": 48427,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie2-800.webp",
+      "status": 200,
+      "bytes": 41240,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie3-400.jpg",
+      "status": 200,
+      "bytes": 10188,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie3-400.webp",
+      "status": 200,
+      "bytes": 7870,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie3-800.jpg",
+      "status": 200,
+      "bytes": 38554,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie3-800.webp",
+      "status": 200,
+      "bytes": 28066,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie4-400.jpg",
+      "status": 200,
+      "bytes": 10894,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie4-400.webp",
+      "status": 200,
+      "bytes": 8316,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie4-800.jpg",
+      "status": 200,
+      "bytes": 39073,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Ellie4-800.webp",
+      "status": 200,
+      "bytes": 28768,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel1-400.jpg",
+      "status": 200,
+      "bytes": 13253,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel1-400.webp",
+      "status": 200,
+      "bytes": 10284,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel1-800.jpg",
+      "status": 200,
+      "bytes": 47898,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel1-800.webp",
+      "status": 200,
+      "bytes": 38222,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel2-400.jpg",
+      "status": 200,
+      "bytes": 11061,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel2-400.webp",
+      "status": 200,
+      "bytes": 9210,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel2-800.jpg",
+      "status": 200,
+      "bytes": 42767,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel2-800.webp",
+      "status": 200,
+      "bytes": 34540,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel3-400.jpg",
+      "status": 200,
+      "bytes": 18735,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel3-400.webp",
+      "status": 200,
+      "bytes": 18352,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel3-800.jpg",
+      "status": 200,
+      "bytes": 70813,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel3-800.webp",
+      "status": 200,
+      "bytes": 67356,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel4-400.jpg",
+      "status": 200,
+      "bytes": 12583,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel4-400.webp",
+      "status": 200,
+      "bytes": 10364,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel4-800.jpg",
+      "status": 200,
+      "bytes": 45195,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel4-800.webp",
+      "status": 200,
+      "bytes": 35378,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel5-400.jpg",
+      "status": 200,
+      "bytes": 8916,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel5-400.webp",
+      "status": 200,
+      "bytes": 6710,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel5-800.jpg",
+      "status": 200,
+      "bytes": 31873,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Joel5-800.webp",
+      "status": 200,
+      "bytes": 22608,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy1-400.jpg",
+      "status": 200,
+      "bytes": 15078,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy1-400.webp",
+      "status": 200,
+      "bytes": 12832,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy1-800.jpg",
+      "status": 200,
+      "bytes": 54200,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy1-800.webp",
+      "status": 200,
+      "bytes": 46710,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy2-400.jpg",
+      "status": 200,
+      "bytes": 10346,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy2-400.webp",
+      "status": 200,
+      "bytes": 7906,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy2-800.jpg",
+      "status": 200,
+      "bytes": 37464,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/characters/Tommy2-800.webp",
+      "status": 200,
+      "bytes": 27882,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/gallery/3-1600.jpg",
+      "status": 200,
+      "bytes": 163020,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/gallery/3-1600.webp",
+      "status": 200,
+      "bytes": 146764,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/index/gameplay-1200.jpg",
+      "status": 200,
+      "bytes": 68182,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/index/gameplay-1200.webp",
+      "status": 200,
+      "bytes": 47752,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/index/story-1200.jpg",
+      "status": 200,
+      "bytes": 99585,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "images/optimized/index/story-1200.webp",
+      "status": 200,
+      "bytes": 90752,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 8940,
+      "matchesLocal": true,
+      "comparison": "sha256-after-normalizing-line-endings"
     },
     {
       "path": "robots.txt",
       "status": 200,
-      "contentType": "text/plain; charset=utf-8"
+      "bytes": 83,
+      "matchesLocal": true,
+      "comparison": "sha256-after-normalizing-line-endings"
+    },
+    {
+      "path": "scripts/characters.min.js",
+      "status": 200,
+      "bytes": 3871,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "scripts/gallery.min.js",
+      "status": 200,
+      "bytes": 1155,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "scripts/menu.min.js",
+      "status": 200,
+      "bytes": 1821,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "scripts/page-transitions.min.js",
+      "status": 200,
+      "bytes": 181,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "scripts/scroll.min.js",
+      "status": 200,
+      "bytes": 146,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "scripts/ui.min.js",
+      "status": 200,
+      "bytes": 3880,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "scripts/UpArrow.min.js",
+      "status": 200,
+      "bytes": 430,
+      "matchesLocal": true,
+      "comparison": "sha256"
     },
     {
       "path": "sitemap.xml",
       "status": 200,
-      "contentType": "application/xml"
+      "bytes": 548,
+      "matchesLocal": true,
+      "comparison": "sha256-after-normalizing-line-endings"
     },
     {
-      "path": "missing/nested/page",
-      "status": 404,
-      "contentType": "text/html; charset=utf-8"
+      "path": "styles/modal.min.css",
+      "status": 200,
+      "bytes": 5587,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "styles/style.min.css",
+      "status": 200,
+      "bytes": 14297,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "styles/stylecharacters.min.css",
+      "status": 200,
+      "bytes": 3532,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "styles/stylegallery.min.css",
+      "status": 200,
+      "bytes": 2953,
+      "matchesLocal": true,
+      "comparison": "sha256"
+    },
+    {
+      "path": "styles/stylemain.min.css",
+      "status": 200,
+      "bytes": 5298,
+      "matchesLocal": true,
+      "comparison": "sha256"
     }
   ],
+  "authorCharacterScreenshots": {
+    "count": 11,
+    "originalsMatchGitCommit": "b23ba98",
+    "optimizedVariants": 44
+  },
   "browserTests": {
     "command": "npm run test:live",
     "passed": 52,
@@ -240,11 +545,5 @@
   },
   "physicalPhone": {
     "status": "awaiting-author-confirmation"
-  },
-  "initialBrowserAttempt": {
-    "passed": 46,
-    "failed": 6,
-    "evidence": "Browser traces recorded HTTP 200 with zero-length bodies for 404.html and gallery/3-1600.webp/.jpg. Subsequent direct requests returned complete files matching the local build.",
-    "unchangedBuildRetested": true
   }
 }
