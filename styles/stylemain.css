@@ -11,23 +11,24 @@
 /* ================= СЕКЦИЯ ВВЕДЕНИЯ ================= */
 .intro {
   --intro-art: url(../images/optimized/background/intro-1920.webp);
-  --intro-art-height: 56.25vw;
+  --intro-art-natural-height: calc(100vw * 108 / 157);
+  /* Cover the section until doing so would crop Ellie's head. Limit the
+     artwork itself on very tall or very wide screens, without moving text. */
+  --intro-art-height: min(max(100%, var(--intro-art-natural-height)), 180%, 160vw);
   margin: 0;
   padding: var(--intro-padding-bottom) var(--spacing-container);
-  /* Reserve the upper part of the artwork for Ellie's head. Text may grow
-     without enlarging the background or changing its crop. */
-  padding-top: max(240px, 30vw);
+  padding-top: var(--intro-padding-top);
   padding-bottom: calc(var(--intro-padding-bottom) + env(safe-area-inset-bottom, 0px));
   background-image: linear-gradient(180deg, transparent 60%, var(--color-dark-bg) 100%), var(--intro-art);
   background-repeat: no-repeat;
   background-color: #0a0a0a;
-  background-size: 100% var(--intro-art-height), 100% auto;
-  background-position: center top;
+  background-size: 100% var(--intro-art-height), auto var(--intro-art-height);
+  background-position: center calc(16px - 7.5vw);
   position: relative;
   min-height: var(--intro-min-height);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
   overflow: hidden;
 }
@@ -239,7 +240,7 @@ h1.Introduction {
 
 
 @media (max-width: 768px) {
- .intro { --intro-art: url(../images/optimized/background/intro-mobile-800.webp); --intro-art-height: calc(100vw * 27 / 26); padding: clamp(220px, 60vw, 460px) 16px 32px; min-height: 70dvh; }
+ .intro { --intro-art: url(../images/optimized/background/intro-mobile-800.webp); --intro-art-natural-height: calc(100vw * 27 / 26); background-position: 45% calc(16px - 11vw); padding: 48px 16px 32px; min-height: 70dvh; }
  .intro-content { padding: 24px; gap: 16px; }
  .containerL, .containerR { padding: 0 16px; gap: 12px; margin: 24px auto; }
  .textL, .textR { padding: 24px; font-size: 16px; }
@@ -247,11 +248,14 @@ h1.Introduction {
  .containerL h2, .containerR h2 { font-size: clamp(24px, 6vw, 32px); overflow-wrap: anywhere; }
 }
 @media (min-width: 769px) and (max-width: 1024px) {
- .intro { min-height: 50dvh; padding: max(240px, 30vw) 32px 48px; }
+ .intro { min-height: 50dvh; padding: 48px 32px; }
  .containerL, .containerR { padding: 0 32px; gap: 24px; margin: 32px auto; }
 }
 @media (max-width: 768px) and (orientation: landscape) {
- .intro { --intro-art: url(../images/optimized/background/intro-800.webp); --intro-art-height: 56.25vw; padding-top: max(180px, 30vw); }
+ .intro { --intro-art: url(../images/optimized/background/intro-800.webp); --intro-art-natural-height: calc(100vw * 108 / 157); background-position: center calc(16px - 7.5vw); }
+}
+@media (min-aspect-ratio: 2 / 1) {
+ .intro { background-position-y: 20%; }
 }
 @media (min-width: 1025px) { .intro-content { grid-template-columns: 1fr 1fr; align-items: center; } }
 @media (min-width: 1367px) { .containerL, .containerR { grid-template-columns: 1fr 1fr; align-items: stretch; } }

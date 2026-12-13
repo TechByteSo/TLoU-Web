@@ -11,7 +11,7 @@ async function generate() {
     await fs.mkdir(path.dirname(path.join(output, name)), { recursive: true });
     for (const width of widths) {
       const base = `${name}-${width}`;
-      // Remove only documented source padding. Keep the photograph's proportions;
+      // Apply documented poster crops. Author screenshots are only resized;
       // card framing belongs to CSS, while dialogs retain the complete image.
       const source = sharp(path.join(root, input));
       if (extract) source.extract(extract);
@@ -26,9 +26,11 @@ async function generate() {
   }
   console.log('Gallery: thumbnails and full-size variants generated.');
   const sources = JSON.parse(await fs.readFile(path.join(root, 'images/sources/manifest.json'), 'utf8'));
+  for (const asset of sources.characters.assets) {
+    await variants(asset.file, asset.key, [400, 800]);
+  }
   for (const asset of sources.assets) {
-    const widths = asset.key.startsWith('characters/') ? [400, 800]
-      : asset.key.startsWith('index/') ? [600, 1200]
+    const widths = asset.key.startsWith('index/') ? [600, 1200]
       : asset.key === 'background/intro' ? [800, 1920] : [1920];
     await variants(`images/sources/${asset.file}`, asset.key, widths, asset.extract);
     if (asset.mobileExtract) {

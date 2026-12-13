@@ -9,7 +9,7 @@ playwright-report/
 .env.*
 !.env.example
 *.log
-# Replaced source images stay in the local archive, outside future releases.
+# Archived artwork and previous generated WebP copies stay local.
 images/Background/
 images/Index/
-images/characters/
+images/characters/Webp/
