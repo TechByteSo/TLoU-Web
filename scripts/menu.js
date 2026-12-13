@@ -1,69 +1,68 @@
-/**
- * Активный пункт меню и открытие/закрытие бургер-меню
- */
-document.addEventListener("DOMContentLoaded", function () {
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  const menuLinks = document.querySelectorAll(".mainMenu a[href]");
-  const burgerBtn = document.querySelector(".burger-btn");
-  const nav = document.querySelector(".mainMenu");
-  const overlay = document.querySelector(".burger-overlay");
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.querySelector('.burger-btn');
+  const nav = document.querySelector('.mainMenu');
+  const overlay = document.querySelector('.burger-overlay');
+  if (!button || !nav) return;
+  const mobile = matchMedia('(max-width: 768px)');
+  const background = document.querySelectorAll('main, footer, .skip-link, #scrollToTopBtn');
+  let open = false;
+  let previousOverflow = '';
 
-  // Активная страница
-  menuLinks.forEach(function (link) {
-    const href = link.getAttribute("href");
-    if (href === currentPage || (currentPage === "" && href === "index.html")) {
-      link.classList.add("active");
-    } else {
-      link.classList.remove("active");
-    }
+  const currentPage = location.pathname.split('/').pop() || 'index.html';
+  nav.querySelectorAll('a[href]').forEach(link => {
+    const active = link.getAttribute('href') === currentPage;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   });
 
-  function openBurger() {
-    if (!burgerBtn || !nav) return;
-    burgerBtn.classList.add("is-open");
-    burgerBtn.setAttribute("aria-expanded", "true");
-    nav.classList.add("is-open");
-    if (overlay) overlay.classList.add("is-open");
-    document.body.style.overflow = "hidden";
+  function setOpen(value, restoreFocus = false) {
+    if (value && !open) previousOverflow = document.body.style.overflow;
+    if (!value && open) document.body.style.overflow = previousOverflow;
+    open = value && mobile.matches;
+    button.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    nav.classList.toggle('is-open', open);
+    nav.inert = mobile.matches && !open;
+    overlay?.classList.toggle('is-open', open);
+    background.forEach(element => { element.inert = open; });
+    if (open) {
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        if (open) nav.querySelector('a').focus();
+      });
+    } else if (restoreFocus && mobile.matches) button.focus();
   }
 
-  function closeBurger() {
-    if (!burgerBtn || !nav) return;
-    burgerBtn.classList.remove("is-open");
-    burgerBtn.setAttribute("aria-expanded", "false");
-    nav.classList.remove("is-open");
-    if (overlay) overlay.classList.remove("is-open");
-    document.body.style.overflow = "";
-  }
-
-  if (burgerBtn && nav) {
-    burgerBtn.addEventListener("click", function () {
-      if (burgerBtn.classList.contains("is-open")) {
-        closeBurger();
-      } else {
-        openBurger();
+  button.addEventListener('click', () => setOpen(!open, open));
+  overlay?.addEventListener('click', () => setOpen(false, true));
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', event => {
+    if (!open) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false, true);
+    } else if (event.key === 'Tab') {
+      const items = [button, ...nav.querySelectorAll('a[href]')];
+      const index = items.indexOf(document.activeElement);
+      if (event.shiftKey && index <= 0) {
+        event.preventDefault();
+        items.at(-1).focus();
+      } else if (!event.shiftKey && (index === items.length - 1 || index < 0)) {
+        event.preventDefault();
+        button.focus();
       }
-    });
-
-    if (overlay) {
-      overlay.addEventListener("click", closeBurger);
     }
+  });
+  mobile.addEventListener('change', () => {
+    const hadFocus = nav.contains(document.activeElement);
+    setOpen(false, hadFocus);
+  });
+  setOpen(false);
 
-    // Закрытие по клику/тапу в любом месте вне меню (в т.ч. левая затемнённая область)
-    document.addEventListener("click", function (e) {
-      if (!nav.classList.contains("is-open")) return;
-      if (nav.contains(e.target) || (burgerBtn && burgerBtn.contains(e.target))) return;
-      closeBurger();
-    });
-
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", closeBurger);
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
-        closeBurger();
-      }
-    });
-  }
+  const header = document.querySelector('header.main');
+  const updateHeight = () => document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  new ResizeObserver(updateHeight).observe(header);
+  updateHeight();
 });

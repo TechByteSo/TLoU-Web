@@ -1,127 +1,37 @@
-# Руководство по Responsive Images с srcset
+# Изображения сайта
 
-## Текущая реализация
+## Реализация
 
-Сейчас все изображения используют один размер. Для полной оптимизации рекомендуется создать несколько размеров каждого изображения.
+Оригиналы собственных скриншотов сохранены в `images/Gallery/fallback`. Официальные материалы PlayStation находятся в `images/sources/official`; их адреса и контрольные суммы записаны в `images/sources/manifest.json`. Сайт использует копии в `images/optimized`.
 
-## Рекомендуемые размеры изображений
+Команда `npm run images` обрабатывает их с помощью sharp:
 
-### Галерея (Gallery)
-- **Малый (mobile):** 400x300px - для экранов до 768px
-- **Средний (tablet):** 800x600px - для экранов 768-1024px
-- **Большой (desktop):** 1600x1200px - для экранов больше 1024px
+- Галерея: ширины 400 и 800 px для превью, 1600 px для модального просмотра.
+- Персонажи: 400 px для карточек и 800 px для модального просмотра.
+- Изображения персонажей кадрируются в квадрат с заданной для каждого кадра точкой фокуса.
+- Иллюстрации главной: 600 и 1200 px.
+- Постер главной: 800 и 1920 px.
+- Тёмный фон: 1920 px.
+- Для каждой версии создаются WebP и JPEG с сохранением пропорций и без увеличения исходного размера. JPEG получает тёмный фон там, где оригинал прозрачен.
+- Размеры результата записываются в `images/optimized/manifest.json`.
 
-### Главная страница (Index)
-- **Малый (mobile):** 600x400px
-- **Средний (tablet):** 1200x800px
-- **Большой (desktop):** 1920x1280px
+`<picture>` выбирает WebP; `img` содержит JPEG-резерв. Превью галереи и иллюстрации главной используют `srcset` и `sizes`. При ошибке загрузки WebP скрипт убирает `source`, позволяя загрузить JPEG. Если недоступен и он, показывается локальная SVG-заглушка.
 
-### Персонажи (Characters)
-- **Малый (mobile):** 400x600px
-- **Средний (tablet):** 800x1200px
-- **Большой (desktop):** 1200x1800px
+При переключении модальное окно сохраняет текущий кадр, пока следующий загружается и декодируется. Затем изображения плавно сменяются за 320 мс с небольшим сдвигом; после перехода старый слой удаляется. В режиме уменьшенной анимации кадр меняется сразу после загрузки. Устаревший ответ не заменяет более свежий выбор.
 
-## Структура папок
+Два соседних WebP предзагружаются и сохраняются в кэше браузера. Все 15 крупных кадров одновременно не запрашиваются.
 
-После создания разных размеров, структура должна быть такой:
+## Обновление
 
-```
-images/
-  Gallery/
-    Webp/
-      1-small.webp    (400x300)
-      1-medium.webp   (800x600)
-      1-large.webp    (1600x1200)
-      1.webp          (оригинал)
-    fallback/
-      1-small.png
-      1-medium.png
-      1-large.png
-      1.png
+Исходные официальные изображения уже сохранены в репозитории. Для их явного повторного скачивания из записанных источников используется `npm run sources`; обычная сборка работает с локальными файлами. Старые изображения с неподтверждённым происхождением хранятся только в локальном архиве и не участвуют в сборке.
+
+```sh
+npm run images
+npm run build
+npm run test:dist
+npm run screenshots
 ```
 
-## Пример использования srcset
+После добавления нового изображения проверьте пути и фактические `width`/`height` в HTML по манифесту. Увеличение числа скриншотов также требует обновления карточек и счётчика в `gallery.html`.
 
-### Галерея
-```html
-<picture>
-  <source 
-    srcset="images/Gallery/Webp/1-small.webp 400w,
-            images/Gallery/Webp/1-medium.webp 800w,
-            images/Gallery/Webp/1-large.webp 1600w"
-    sizes="(max-width: 768px) 100vw,
-           (max-width: 1024px) 50vw,
-           33vw"
-    type="image/webp">
-  <source 
-    srcset="images/Gallery/fallback/1-small.png 400w,
-            images/Gallery/fallback/1-medium.png 800w,
-            images/Gallery/fallback/1-large.png 1600w"
-    sizes="(max-width: 768px) 100vw,
-           (max-width: 1024px) 50vw,
-           33vw">
-  <img src="images/Gallery/fallback/1.png" alt="The Last of Us скриншот" loading="lazy">
-</picture>
-```
-
-### Главная страница
-```html
-<picture>
-  <source 
-    srcset="images/Index/Webp/Content-1-small.webp 600w,
-            images/Index/Webp/Content-1-medium.webp 1200w,
-            images/Index/Webp/Content-1-large.webp 1920w"
-    sizes="(max-width: 768px) 100vw,
-           (max-width: 1024px) 90vw,
-           50vw"
-    type="image/webp">
-  <img src="images/Index/fallback/Content 1.jpg" alt="Сюжет" loading="lazy">
-</picture>
-```
-
-## Инструменты для создания разных размеров
-
-### Онлайн инструменты
-- https://www.iloveimg.com/resize-image
-- https://imageresizer.com/
-
-### Командная строка (ImageMagick)
-```bash
-# Установка ImageMagick
-# Windows: choco install imagemagick
-# macOS: brew install imagemagick
-# Linux: sudo apt-get install imagemagick
-
-# Создание разных размеров
-magick input.webp -resize 400x300 output-small.webp
-magick input.webp -resize 800x600 output-medium.webp
-magick input.webp -resize 1600x1200 output-large.webp
-```
-
-### Node.js скрипт (sharp)
-```javascript
-const sharp = require('sharp');
-const fs = require('fs');
-const path = require('path');
-
-async function resizeImage(inputPath, outputPath, width, height) {
-  await sharp(inputPath)
-    .resize(width, height, { fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 85 })
-    .toFile(outputPath);
-}
-
-// Использование
-resizeImage('input.webp', 'output-small.webp', 400, 300);
-```
-
-## Преимущества
-
-1. **Быстрая загрузка** - мобильные устройства загружают меньшие изображения
-2. **Экономия трафика** - особенно важно для пользователей с ограниченным интернетом
-3. **Лучший UX** - страницы загружаются быстрее
-4. **SEO** - Google учитывает скорость загрузки в ранжировании
-
-## Текущий статус
-
-Сейчас все изображения используют один размер. Это нормально для начала, но для продакшена рекомендуется создать разные размеры и обновить HTML с srcset.
+Оптимизация не меняет происхождение изображения: источники фиксируются отдельно в [CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md).

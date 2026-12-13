@@ -4,7 +4,7 @@
  * - Планшет: 769px - 1024px
  * - Десктоп: 1025px - 1366px
  * - Широкий: > 1367px
- * 
+ *
  * Используются CSS переменные из style.css для адаптивных значений
  * ============================================================ */
 
@@ -12,9 +12,9 @@
 .intro {
   margin: 0;
   padding: var(--intro-padding-bottom) var(--spacing-container);
-  padding-top: calc(var(--intro-padding-top) + var(--header-height) + env(safe-area-inset-top, 0px));
+  padding-top: var(--intro-padding-top);
   padding-bottom: calc(var(--intro-padding-bottom) + env(safe-area-inset-bottom, 0px));
-  background-image: url(../images/Background/Webp/The\ Last\ of\ Us\ Part\ 1\ intro.webp);
+  background-image: url(../images/optimized/background/intro-1920.webp);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
@@ -81,7 +81,7 @@
   gap: var(--intro-content-gap);
 }
 
-.Introduction {
+h1.Introduction {
   font-family: "Roboto-Regular", sans-serif;
   font-weight: bold;
   color: var(--color-text-primary);
@@ -107,7 +107,7 @@
 /* ================= КОНТЕЙНЕРЫ С КОНТЕНТОМ ================= */
 /* Общий класс для контейнеров (можно использовать вместо containerL/R) */
 .content-block,
-.containerL, 
+.containerL,
 .containerR {
   margin: var(--container-margin-top) auto;
   padding: 0 var(--container-padding-x);
@@ -116,14 +116,14 @@
   gap: var(--container-gap);
   max-width: 1400px;
   width: 100%;
-  opacity: 0;
-  transform: translateY(60px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
               transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .content-block.visible,
-.containerL.visible, 
+.containerL.visible,
 .containerR.visible {
   opacity: 1;
   transform: translateY(0);
@@ -141,7 +141,7 @@
 }
 
 .content-block h2,
-.containerL h2, 
+.containerL h2,
 .containerR h2 {
   color: var(--color-accent);
   font-size: var(--font-size-xl);
@@ -170,7 +170,7 @@
 
 /* Изображения: только прямоугольник со скруглением */
 .content-block .content-image,
-.imageL, 
+.imageL,
 .imageR {
   width: 100%;
   height: clamp(350px, 50vh, 500px);
@@ -205,7 +205,7 @@
 
 /* Текстовые блоки */
 .content-block .content-text,
-.textL, 
+.textL,
 .textR {
   font-size: var(--font-size-base);
   font-family: "Roboto-Regular", sans-serif;
@@ -218,12 +218,12 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--color-border);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
   max-width: 100%;
 }
 
 .content-block .content-text:hover,
-.textL:hover, 
+.textL:hover,
 .textR:hover {
   box-shadow: var(--shadow-xl);
   border-color: var(--color-border-hover);
@@ -231,407 +231,20 @@
   background: linear-gradient(135deg, rgba(35, 35, 35, 0.95) 0%, rgba(25, 25, 25, 0.95) 100%);
 }
 
-/* ================= МОБИЛЬНЫЕ УСТРОЙСТВА (< 768px) ================= */
+
 @media (max-width: 768px) {
-  .intro {
-    background-attachment: scroll;
-    background-position: 60% center;
-    /* Гарантируем отступ под фиксированный header на мобильных */
-    padding-top: calc(var(--intro-padding-top) + var(--header-height) + env(safe-area-inset-top, 0px)) !important;
-  }
-  
-  .intro-content {
-    padding: var(--spacing-lg) var(--spacing-md);
-    align-items: center;
-    justify-content: center;
-  }
-  
-  /* Маленькие телефоны: интро ниже header (с учётом высоты хедера) */
-  @media (max-width: 390px) {
-    .intro {
-      padding-top: calc(72px + 7dvh + var(--header-height) + var(--spacing-lg) + env(safe-area-inset-top, 0px)) !important;
-      padding-bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
-    }
-  }
-  
-  /* Низкие экраны */
-  @media (max-height: 700px) {
-    .intro {
-      min-height: auto;
-      padding-top: calc(70px + 6dvh + var(--header-height) + var(--spacing-lg) + env(safe-area-inset-top, 0px)) !important;
-      padding-bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
-      justify-content: flex-start;
-    }
-    .intro-content {
-      margin-top: 0;
-    }
-  }
-  
-  .content-block,
-  .containerL, 
-  .containerR {
-    margin-top: calc(var(--spacing-sm) / 2);
-    margin-bottom: var(--spacing-sm);
-    padding: var(--spacing-sm);
-    gap: calc(var(--spacing-xs) * 0.2);
-    grid-template-columns: 1fr;
-  }
-  
-  /* Переопределение стилей для изображений на главной странице на мобилках */
-  .content-block .content-image,
-  .imageL,
-  .imageR {
-    margin-bottom: calc(var(--spacing-xs) * 0.75) !important;
-    padding-bottom: 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    display: block !important;
-  }
-  
-  .content-block .content-image picture,
-  .imageL picture,
-  .imageR picture {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: inherit;
-    overflow: hidden;
-  }
-  
-  .content-block .content-image img,
-  .imageL img,
-  .imageR img {
-    width: 100% !important;
-    height: auto !important;
-    max-height: clamp(300px, 40dvh, 400px) !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    object-fit: contain !important;
-    display: block !important;
-    border-radius: inherit;
-  }
-  
-  .content-block:not(:last-child),
-  .containerL {
-    margin-bottom: var(--spacing-sm);
-  }
-  
-  .content-block:not(:first-child),
-  .containerR {
-    margin-top: var(--spacing-sm);
-  }
-  
-  /* Чередование контента на мобильных */
-  .containerL {
-    order: 1;
-  }
-  
-  .containerL .imageL {
-    order: 1;
-  }
-  
-  .containerL .textL {
-    order: 2;
-  }
-  
-  .containerR {
-    order: 2;
-  }
-  
-  .containerR .imageR {
-    order: 1;
-  }
-  
-  .containerR .textR {
-    order: 2;
-  }
-  
-  /* Удалены дублирующиеся стили - используются стили выше с !important */
-  
-  .content-block .content-text,
-  .textL, 
-  .textR {
-    padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm) var(--spacing-md);
-    font-size: var(--font-size-sm);
-  }
-  
-  /* Очень маленькие экраны */
-  @media (max-width: 360px) {
-    .intro {
-      padding: var(--spacing-md) var(--spacing-xs);
-    }
-    
-    .intro-content {
-      padding: var(--spacing-md) var(--spacing-sm);
-    }
-    
-    .content-block,
-    .containerL, 
-    .containerR {
-      padding: var(--spacing-md) var(--spacing-xs);
-      gap: var(--spacing-sm);
-    }
-    
-    .content-block:not(:last-child),
-    .containerL {
-      margin-bottom: var(--spacing-xs);
-    }
-    
-    .content-block:not(:first-child),
-    .containerR {
-      margin-top: var(--spacing-xs);
-    }
-    
-    .content-block .content-image,
-    .imageL, 
-    .imageR {
-      height: 350px;
-      border-radius: var(--radius-xl);
-    }
-    
-    .content-block .content-text,
-    .textL, 
-    .textR {
-      padding: calc(var(--spacing-sm) + var(--spacing-xs)) calc(var(--spacing-sm) + var(--spacing-xs)) var(--spacing-sm) calc(var(--spacing-sm) + var(--spacing-xs));
-      font-size: var(--font-size-xs);
-    }
-  }
+ .intro { padding: 48px 16px 32px; min-height: 70dvh; background-attachment: scroll; background-image: url(../images/optimized/background/intro-800.webp); }
+ .intro-content { padding: 24px; gap: 16px; }
+ .containerL, .containerR { padding: 0 16px; gap: 12px; margin: 24px auto; }
+ .imageL, .imageR { height: auto; }
+ .imageL img, .imageR img { height: auto; max-height: 400px; object-fit: contain; }
+ .textL, .textR { padding: 24px; font-size: 16px; }
+ .containerR .imageR { order: -1; }
+ .containerL h2, .containerR h2 { font-size: clamp(24px, 6vw, 32px); overflow-wrap: anywhere; }
 }
-
-/* ================= ПЛАНШЕТЫ (769px - 1024px) ================= */
 @media (min-width: 769px) and (max-width: 1024px) {
-  .intro {
-    padding: var(--spacing-lg) var(--spacing-lg);
-    padding-top: calc(60px + 2.5dvh + var(--spacing-sm) + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
-    min-height: 46dvh;
-    background-position: 60% center;
-    background-attachment: scroll;
-  }
-  
-  /* Портретная ориентация планшетов */
-  @media (orientation: portrait) {
-    .intro {
-      min-height: clamp(40dvh, 50dvh, 55dvh);
-      padding-top: calc(60px + 2dvh + var(--spacing-sm) + env(safe-area-inset-top, 0px));
-      padding-bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
-    }
-  }
-  
-  /* Альбомная ориентация планшетов */
-  @media (orientation: landscape) {
-    .intro {
-      min-height: clamp(50dvh, 60dvh, 65dvh);
-      padding-top: calc(60px + 3dvh + var(--spacing-md) + env(safe-area-inset-top, 0px));
-      padding-bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
-    }
-  }
-  
-  .intro-content {
-    padding: calc(var(--spacing-lg) + var(--spacing-xs));
-    grid-template-columns: 1fr;
-  }
-  
-  .content-block,
-  .containerL, 
-  .containerR {
-    margin-top: calc(var(--spacing-md) / 2);
-    margin-bottom: calc(var(--spacing-md) / 2);
-    padding: var(--spacing-md) var(--spacing-lg);
-    gap: var(--spacing-md);
-    grid-template-columns: 1fr;
-  }
-  
-  .content-block:not(:last-child),
-  .containerL {
-    margin-bottom: calc(var(--spacing-sm) / 1.5);
-  }
-  
-  .content-block:not(:first-child),
-  .containerR {
-    margin-top: calc(var(--spacing-sm) / 1.5);
-  }
-  
-  .content-block .content-image,
-  .imageL, 
-  .imageR {
-    height: 450px;
-    border-radius: var(--radius-2xl);
-  }
+ .intro { min-height: 50dvh; padding: 48px 32px; background-attachment: scroll; }
+ .containerL, .containerR { padding: 0 32px; gap: 24px; margin: 32px auto; }
 }
-
-/* ================= ДЕСКТОП (1025px - 1366px) ================= */
-@media (min-width: 1025px) and (max-width: 1366px) {
-  .intro {
-    min-height: 80vh;
-    background-position: 60% 50%;
-  }
-  
-  .intro-content {
-    padding: var(--spacing-2xl) var(--spacing-container-lg);
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xl);
-    align-items: center;
-  }
-  
-  .Introduction {
-    grid-column: 1;
-  }
-  
-  .IntroText {
-    grid-column: 2;
-  }
-  
-  .content-block,
-  .containerL, 
-  .containerR {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
-    padding: 0 var(--spacing-container-lg);
-  }
-  
-  .content-block:not(:last-child),
-  .containerL {
-    margin-bottom: var(--spacing-sm);
-  }
-  
-  .content-block:not(:first-child),
-  .containerR {
-    margin-top: var(--spacing-sm);
-  }
-  
-  .content-block .content-image,
-  .imageL, 
-  .imageR {
-    height: 450px;
-    border-radius: var(--radius-2xl);
-  }
-  
-  .content-block .content-text,
-  .textL, 
-  .textR {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-  
-  .content-block h2,
-  .containerL h2, 
-  .containerR h2 {
-    text-align: left;
-  }
-  
-  .content-block h2::after,
-  .containerL h2::after,
-  .containerR h2::after {
-    left: 0;
-    transform: none;
-  }
-}
-
-/* ================= ШИРОКИЙ ДЕСКТОП (> 1367px) ================= */
-@media (min-width: 1367px) {
-  .intro {
-    padding: var(--spacing-3xl) var(--spacing-container-lg);
-    min-height: 90vh;
-    background-position: 60% 50%;
-  }
-  
-  .intro-content {
-    padding: var(--spacing-2xl) var(--spacing-container-lg);
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xl);
-    align-items: center;
-  }
-  
-  .Introduction {
-    grid-column: 1;
-  }
-  
-  .IntroText {
-    grid-column: 2;
-  }
-  
-  .content-block,
-  .containerL, 
-  .containerR {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xl);
-    padding: 0 var(--spacing-container-lg);
-    align-items: stretch;
-  }
-  
-  .content-block:not(:last-child),
-  .containerL {
-    margin-bottom: calc(var(--spacing-md) * 1.5);
-  }
-  
-  .content-block:not(:first-child),
-  .containerR {
-    margin-top: calc(var(--spacing-md) * 1.5);
-  }
-  
-  .content-block .content-image,
-  .imageL, 
-  .imageR {
-    width: 100%;
-    height: 450px;
-    display: block;
-    border-radius: var(--radius-2xl);
-  }
-  
-  .content-block .content-image img,
-  .imageL img,
-  .imageR img {
-    object-fit: cover;
-  }
-  
-  .content-block .content-text,
-  .textL, 
-  .textR {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-  
-  .content-block h2,
-  .containerL h2, 
-  .containerR h2 {
-    text-align: left;
-  }
-  
-  .content-block h2::after,
-  .containerL h2::after,
-  .containerR h2::after {
-    left: 0;
-    transform: none;
-  }
-}
-
-/* ================= ОЧЕНЬ ШИРОКИЕ ЭКРАНЫ (2K, 4K) ================= */
-@media (min-width: 2000px) {
-  .intro {
-    min-height: 95vh;
-    padding: calc(var(--spacing-3xl) + var(--spacing-sm)) var(--spacing-2xl);
-  }
-  
-  .content-block,
-  .containerL, 
-  .containerR {
-    max-width: 1800px;
-    gap: var(--spacing-3xl);
-    padding: var(--spacing-3xl) var(--spacing-2xl);
-  }
-  
-  .content-block .content-text,
-  .textL, 
-  .textR {
-    font-size: 1.4rem;
-    padding: calc(var(--spacing-lg) + var(--spacing-xs));
-  }
-}
+@media (min-width: 1025px) { .intro-content { grid-template-columns: 1fr 1fr; align-items: center; } }
+@media (min-width: 1367px) { .containerL, .containerR { grid-template-columns: 1fr 1fr; align-items: stretch; } }

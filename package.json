@@ -1,0 +1,26 @@
+{
+  "name": "tlou-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Last of Us fan site — HTML, CSS and JavaScript",
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "images": "node tools/images.cjs",
+    "sources": "node tools/import-images.cjs",
+    "build": "node tools/build.cjs",
+    "preview": "node tools/serve.cjs dist",
+    "test": "playwright test",
+    "screenshots": "node tools/screenshots.cjs",
+    "test:dist": "node tools/test-dist.cjs",
+    "test:live": "node tools/test-live.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6"
+  }
+}

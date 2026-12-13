@@ -1,30 +1,41 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <!-- Базовые настройки -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta charset="UTF-8">
-  <title>The Last of Us Part I</title>
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>The Last of Us Part I — главная</title>
+  <meta name="description" content="The Last of Us Part I: атмосферный сюжет, геймплей и мир игры. Pet-project о культовой серии Naughty Dog.">
+  <link rel="canonical" href="https://techbyteso.github.io/TLoU-Web/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="The Last of Us Part I">
+  <meta property="og:description" content="The Last of Us Part I: атмосферный сюжет, геймплей и мир игры. Pet-project о культовой серии Naughty Dog.">
+  <meta property="og:url" content="https://techbyteso.github.io/TLoU-Web/">
+  <meta property="og:image" content="https://techbyteso.github.io/TLoU-Web/images/optimized/background/intro-1920.webp">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+
   <!-- Preload критических изображений -->
-  <link rel="preload" as="image" href="images/Background/Webp/BlackWall.webp">
-  <link rel="preload" as="image" href="images/Background/Webp/The Last of Us Part 1 intro.webp">
-  
+  <link rel="preload" as="image" href="images/optimized/background/texture-1920.webp">
+  <link rel="preload" as="image" href="images/optimized/background/intro-800.webp" media="(max-width: 768px)">
+  <link rel="preload" as="image" href="images/optimized/background/intro-1920.webp" media="(min-width: 769px)">
+
   <!-- Подключение CSS -->
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/stylemain.css">
+  <noscript><style>.burger-btn{display:none!important}.mainMenu{position:static;width:auto;height:auto;visibility:visible;transform:none}.mainMenu ul{padding:0;flex-direction:row;flex-wrap:wrap}.main{position:static;flex-wrap:wrap}.mainMenu .menu-social{display:none!important}body{padding-top:0}</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <!-- Шапка сайта -->
   <header class="main">
     <div class="mainLogo"><a href="index.html">THE LAST OF US PART I</a></div>
-    <button type="button" class="burger-btn" aria-label="Открыть меню" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button type="button" class="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
     </button>
-    <div class="burger-overlay" aria-hidden="true"></div>
-    <nav class="mainMenu" aria-label="Главное меню">
+    <nav id="site-navigation" class="mainMenu" aria-label="Главное меню">
       <ul>
         <li><a href="index.html" class="active">ГЛАВНАЯ</a></li>
         <li><a href="characters.html">ПЕРСОНАЖИ</a></li>
@@ -36,20 +47,21 @@
       </div>
     </nav>
   </header>
+  <div class="burger-overlay" aria-hidden="true"></div>
 
-  <main class="page-main">
+  <main id="main-content" tabindex="-1" class="page-main">
 <!-- Блок с введением -->
 <section class="intro">
   <div class="intro-content">
-    <div class="Introduction">
-      Погрузитесь в путешествие Джоела и Элли в серии <br>THE LAST OF US
-    </div>
+    <h1 class="Introduction">
+      Погрузитесь в путешествие Джоэла и Элли в серии <br>THE LAST OF US
+    </h1>
     <div class="IntroText">
       Серия The Last of Us, удостоенная более 500 наград "Игра года",
       знаменита своим волнующим сюжетом, запоминающимися персонажами и
       захватывающим приключенческим геймплеем. Эта серия игр создает
       уникальную атмосферу, которая заставляет игрока погрузиться в
-      интригующий мир и ставиться перед сложными этическими дилеммами.
+      интригующий мир и сталкиваться со сложными этическими дилеммами.
     </div>
   </div>
 </section>
@@ -57,8 +69,8 @@
   <div class="containerL">
     <div class="imageL">
       <picture>
-        <source srcset="images/Index/Webp/Сontent 1.webp" type="image/webp">
-        <img src="images/Index/fallback/Сontent 1.jpg" alt="Сюжет" loading="lazy" fetchpriority="low">
+        <source srcset="images/optimized/index/story-600.webp 600w, images/optimized/index/story-1200.webp 1200w" sizes="(min-width: 1367px) 50vw, 100vw" type="image/webp">
+        <img src="images/optimized/index/story-600.jpg" width="600" height="338" decoding="async" alt="Элли проходит по доске между зданиями, Джоэл и Тесс ждут рядом" loading="lazy" fetchpriority="low">
       </picture>
     </div>
     <div class="textL">
@@ -84,50 +96,34 @@
     </div>
     <div class="imageR">
       <picture>
-        <source srcset="images/Index/Webp/Content 2.webp" type="image/webp">
-        <img src="images/Index/fallback/Content 2.jpg" alt="Геймплей" loading="lazy" fetchpriority="low">
+        <source srcset="images/optimized/index/gameplay-600.webp 600w, images/optimized/index/gameplay-1200.webp 1200w" sizes="(min-width: 1367px) 50vw, 100vw" type="image/webp">
+        <img src="images/optimized/index/gameplay-600.jpg" width="600" height="338" decoding="async" alt="Элли целится из лука в заросшем городском дворе" loading="lazy" fetchpriority="low">
       </picture>
     </div>
   </div>
   </main>
 
   <!-- Кнопка прокрутки вверх -->
-  <button id="scrollToTopBtn" title="Наверх" aria-label="Прокрутить страницу вверх">⬆</button>
+  <button type="button" id="scrollToTopBtn" title="Наверх" aria-label="Прокрутить страницу вверх"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 11 6-6 6 6M12 5v14"/></svg></button>
 
   <!-- Подвал сайта -->
   <footer>
     <div class="footer-content">
       <p>Pet-project by TechByteSo</p>
       <ul class="footer-links">
-        <li><a href="https://t.me/techbyteso">TELEGRAM</a></li>
-        <li><a href="https://github.com/TechByteSo">GITHUB</a></li>
-        <li><a href="#">ЕЩЁ ЧТО-ТО</a></li>
+        <li><a href="https://t.me/techbyteso" target="_blank" rel="noopener noreferrer">TELEGRAM</a></li>
+        <li><a href="https://github.com/TechByteSo" target="_blank" rel="noopener noreferrer">GITHUB</a></li>
       </ul>
     </div>
   </footer>
 
   <!-- Подключение JavaScript -->
+  <script src="scripts/ui.js"></script>
   <script src="scripts/menu.js"></script>
   <script src="scripts/scroll.js"></script>
   <script src="scripts/UpArrow.js"></script>
   <script src="scripts/page-transitions.js"></script>
-  
-  <!-- Обработка ошибок загрузки изображений -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const images = document.querySelectorAll('img');
-      images.forEach(img => {
-        img.addEventListener('error', function() {
-          console.error('Ошибка загрузки изображения:', this.src);
-          // Если fallback не загрузился, показываем placeholder
-          if (!this.src.includes('data:image')) {
-            this.onerror = null;
-            this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600"%3E%3Crect fill="%23333" width="800" height="600"/%3E%3Ctext fill="%23999" x="50%25" y="50%25" text-anchor="middle" dy=".3em" font-size="24"%3EИзображение не загружено%3C/text%3E%3C/svg%3E';
-            this.alt = 'Ошибка загрузки изображения';
-          }
-        });
-      });
-    });
-  </script>
+
+
 </body>
 </html>

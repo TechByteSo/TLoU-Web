@@ -7,29 +7,42 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  scroll-padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
   width: 100%;
   max-width: 100vw;
 }
 
-/* Плавные переходы между страницами */
-body {
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-body.page-loaded {
-  opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  .characters-intro, .gallery-intro, .character-card, .gallery-card, .characters-container, .gallery-container { transform: none !important; }
 }
 
-body.page-exiting {
-  opacity: 0;
-  transition: opacity 0.2s ease-in-out;
+/* Видимый фокус с клавиатуры (WCAG) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.close:focus-visible,
+.close-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-* {
-  max-width: 100%;
-}
+/* Pages stay opaque from the first paint, including before scripts initialize. */
 
 /* Подключение шрифтов */
 @font-face {
@@ -64,13 +77,13 @@ body.page-exiting {
   --color-accent: #ffd060;
   --color-accent-hover: #ffb020;
   --color-overlay: rgba(0, 0, 0, 0.85);
-  
+
   /* Тени */
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
   --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.6);
-  
+
   /* Отступы (Spacing) */
   --spacing-xs: 0.5rem;      /* 8px */
   --spacing-sm: 1rem;        /* 16px */
@@ -79,11 +92,11 @@ body.page-exiting {
   --spacing-xl: 3rem;        /* 48px */
   --spacing-2xl: 4rem;       /* 64px */
   --spacing-3xl: 5rem;       /* 80px */
-  
+
   /* Адаптивные отступы */
   --spacing-container: clamp(1rem, 4vw, 3rem);
   --spacing-container-lg: clamp(2rem, 5vw, 4rem);
-  
+
   /* Размеры шрифтов */
   --font-size-xs: clamp(0.75rem, 1.5vw, 0.85rem);      /* 12-13.6px */
   --font-size-sm: clamp(0.85rem, 1.8vw, 1rem);         /* 13.6-16px */
@@ -92,7 +105,7 @@ body.page-exiting {
   --font-size-lg: clamp(1.5rem, 4vw, 2.5rem);          /* 24-40px */
   --font-size-xl: clamp(1.8rem, 4vw, 2.5rem);           /* 28.8-40px */
   --font-size-2xl: clamp(2rem, 5vw, 3.5rem);           /* 32-56px */
-  
+
   /* Скругления (Border Radius) */
   --radius-sm: 4px;
   --radius-md: 12px;
@@ -100,7 +113,7 @@ body.page-exiting {
   --radius-xl: 20px;
   --radius-2xl: 25px;
   --radius-full: 50%;
-  
+
   /* Брейкпоинты (для использования в JS, если нужно) */
   --breakpoint-xs: 360px;
   --breakpoint-sm: 480px;
@@ -110,25 +123,25 @@ body.page-exiting {
   --breakpoint-2xl: 1200px;
   --breakpoint-3xl: 1400px;
   --breakpoint-4k: 2000px;
-  
+
   /* Главная: адаптивные отступы между секциями */
   --main-container-margin-between: var(--spacing-md);
   --main-container-gap-inner: var(--spacing-xl);
-  
+
   /* Главная: адаптивные значения для интро (переопределяются в медиа) */
   --intro-padding-top: clamp(60px, 8vh, 120px);
   --intro-padding-bottom: var(--spacing-2xl);
   --intro-min-height: clamp(70vh, 85vh, 90vh);
   --intro-content-gap: var(--spacing-lg);
-  
+
   /* Главная: адаптивные отступы контейнеров */
   --container-margin-top: var(--spacing-2xl);
   --container-margin-bottom: var(--spacing-2xl);
   --container-padding-x: var(--spacing-container);
   --container-gap: var(--spacing-xl);
-  
+
   /* Header высота для safe area расчетов */
-  --header-height: 60px;
+  --header-height: 80px;
 }
 
 /* Мобильные устройства */
@@ -143,7 +156,7 @@ body.page-exiting {
     --container-padding-x: var(--spacing-container);
     --container-gap: var(--spacing-md);
     /* Высота фиксированного хедера: padding + логотип (с запасом под safe-area) */
-    --header-height: 56px;
+    --header-height: 80px;
   }
 }
 
@@ -176,7 +189,7 @@ body.page-exiting {
 }
 
 body {
-  background-image: url(../images/Background/Webp/BlackWall.webp);
+  background-image: url(../images/optimized/background/texture-1920.webp);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
@@ -203,7 +216,7 @@ body {
 a {
   color: initial;
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color .3s, background-color .3s, border-color .3s, transform .3s, box-shadow .3s;
 }
 
 a:link {
@@ -313,37 +326,26 @@ ul {
   bottom: var(--spacing-lg);
   left: var(--spacing-lg);
   z-index: 99;
-  border: none;
-  outline: none;
-  background: linear-gradient(135deg, var(--color-card-bg) 0%, var(--color-dark-secondary) 100%);
-  color: var(--color-text-primary);
-  cursor: pointer;
-  padding: var(--spacing-sm);
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-md);
-  width: 4rem;
-  height: 4rem;
+  width: 56px;
+  height: 56px;
+  padding: 14px;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--color-border);
+  color: var(--color-accent);
+  background: linear-gradient(145deg, #24251f, #10110e);
+  border: 1px solid rgba(255,208,96,.45);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.5);
+  cursor: pointer;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
 }
-
-#scrollToTopBtn[style*="flex"] {
-  display: flex;
-}
-
+#scrollToTopBtn svg { display: block; flex-shrink: 0; }
 #scrollToTopBtn:hover {
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: var(--shadow-xl);
+  transform: translateY(-3px);
   border-color: var(--color-accent);
+  box-shadow: 0 8px 24px rgba(0,0,0,.6), 0 0 14px rgba(255,208,96,.12);
 }
-
-#scrollToTopBtn:active {
-  transform: translateY(-1px) scale(1.02);
-}
+#scrollToTopBtn:active { transform: translateY(-1px); }
 
 /* ================= ПОДВАЛ САЙТА ================= */
 footer {
@@ -389,7 +391,7 @@ footer p {
   display: block;
   padding: calc(var(--spacing-sm) * 0.7) calc((var(--spacing-sm) + var(--spacing-xs)) * 0.7);
   font-size: var(--font-size-sm);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color .3s, background-color .3s, border-color .3s, transform .3s, box-shadow .3s;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   position: relative;
@@ -432,19 +434,19 @@ footer p {
   .main {
     padding: var(--spacing-sm) var(--spacing-container-lg);
   }
-  
+
   .mainMenu ul {
     gap: var(--spacing-sm);
   }
-  
+
   .mainMenu a {
     padding: calc(var(--spacing-sm) + var(--spacing-xs)) var(--spacing-md);
   }
-  
+
   .footer-links {
     gap: var(--spacing-md);
   }
-  
+
   .footer-links a {
     padding: calc((var(--spacing-sm) + var(--spacing-xs)) * 0.7) calc(var(--spacing-md) * 0.7);
   }
@@ -458,21 +460,23 @@ footer p {
     align-items: center;
     padding: var(--spacing-sm);
   }
-  
+
   .mainLogo {
     text-align: left;
     width: auto;
     flex: 1;
   }
-  
-  /* Кнопка бургера */
+
+  /* Кнопка бургера (мин. ~44×44 px для тача, DoD) */
   .burger-btn {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 36px;
-    height: 36px;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: none;
     background: linear-gradient(180deg, rgba(8, 8, 8, 0.95) 0%, rgba(20, 20, 20, 0.9) 100%);
@@ -481,7 +485,7 @@ footer p {
     z-index: 1001;
     position: relative;
   }
-  
+
   .burger-btn span {
     position: absolute;
     left: 50%;
@@ -492,22 +496,22 @@ footer p {
     border-radius: 1px;
     transition: transform 0.25s ease, opacity 0.25s ease;
   }
-  .burger-btn span:nth-child(1) { top: 10px; }
-  .burger-btn span:nth-child(2) { top: 17px; }
-  .burger-btn span:nth-child(3) { top: 24px; }
-  
+  .burger-btn span:nth-child(1) { top: 14px; }
+  .burger-btn span:nth-child(2) { top: 21px; }
+  .burger-btn span:nth-child(3) { top: 28px; }
+
   .burger-btn.is-open span:nth-child(1) {
-    top: 17px;
+    top: 21px;
     transform: rotate(45deg);
   }
   .burger-btn.is-open span:nth-child(2) {
     opacity: 0;
   }
   .burger-btn.is-open span:nth-child(3) {
-    top: 17px;
+    top: 21px;
     transform: rotate(-45deg);
   }
-  
+
   /* Оверлей — тап/клик по затемнённой области закрывает меню */
   .burger-overlay {
     display: none;
@@ -522,28 +526,31 @@ footer p {
     display: block;
     pointer-events: auto;
   }
-  
+
   /* Панель меню */
   .mainMenu {
     position: fixed;
     top: 0;
-    right: -280px;
+    right: 0;
+    transform: translateX(100%);
+    visibility: hidden;
     width: 280px;
-    height: 100vh;
+    height: 100dvh;
     background: linear-gradient(180deg, rgba(10, 10, 10, 0.98) 0%, rgba(26, 26, 26, 0.98) 100%);
     backdrop-filter: blur(20px);
     box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
     z-index: 1000;
-    transition: right 0.3s ease;
+    transition: transform .3s ease;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
   }
-  
+
   .mainMenu.is-open {
-    right: 0;
+    visibility: visible;
+    transform: translateX(0);
   }
-  
+
   .mainMenu ul {
     list-style: none;
     margin: 0;
@@ -554,12 +561,12 @@ footer p {
     align-items: flex-start;
     gap: 0;
   }
-  
+
   .mainMenu li {
     margin: 0;
     padding: 0;
   }
-  
+
   .mainMenu ul a {
     display: block;
     padding: 12px 1rem 12px 0;
@@ -571,12 +578,12 @@ footer p {
     text-decoration: none;
     transition: color 0.2s ease;
   }
-  
+
   .mainMenu ul a:hover,
   .mainMenu ul a.active {
     color: var(--color-text-primary);
   }
-  
+
   /* Социальные иконки внизу бургер-меню */
   .mainMenu .menu-social {
     margin-top: auto;
@@ -588,7 +595,7 @@ footer p {
     align-items: center;
     gap: 1.25rem;
   }
-  
+
   .mainMenu .menu-social a {
     display: flex;
     align-items: center;
@@ -637,12 +644,12 @@ footer p {
     gap: calc(var(--spacing-sm) - var(--spacing-xs));
     padding: 0 var(--spacing-xs);
   }
-  
+
   .footer-links a {
     padding: calc(var(--spacing-sm) * 0.7) calc(var(--spacing-sm) * 0.7);
     font-size: var(--font-size-sm);
   }
-  
+
   #scrollToTopBtn {
     bottom: var(--spacing-md);
     left: var(--spacing-md);
@@ -658,27 +665,27 @@ footer p {
     padding: var(--spacing-sm) var(--spacing-xs) calc(var(--spacing-xs) / 2);
     font-size: var(--font-size-lg);
   }
-  
+
   .footer-links {
     flex-direction: row;
     gap: var(--spacing-xs);
     padding: 0 var(--spacing-xs);
   }
-  
+
   .footer-links a {
     padding: calc(var(--spacing-xs) * 0.7) calc((var(--spacing-sm) - var(--spacing-xs)) * 0.7);
     font-size: var(--font-size-xs);
   }
-  
+
   footer {
     padding: var(--spacing-sm) 0;
   }
-  
+
   footer p {
     margin-bottom: var(--spacing-xs);
     padding: 0 var(--spacing-xs);
   }
-  
+
   #scrollToTopBtn {
     bottom: var(--spacing-sm);
     left: var(--spacing-sm);
@@ -693,7 +700,7 @@ footer p {
   .footer-links {
     gap: calc(var(--spacing-xs) / 2);
   }
-  
+
   .footer-links a {
     padding: calc(var(--spacing-xs) * 0.7) calc(var(--spacing-sm) * 0.7);
     font-size: var(--font-size-xs);
@@ -770,4 +777,22 @@ footer p {
   footer {
     margin-top: auto;
   }
+}
+
+/* Controls and readable narrow layouts */
+html { color-scheme: dark; }
+h1, h2 { text-wrap: balance; }
+button, a { touch-action: manipulation; }
+.skip-link { position: fixed; top: 8px; left: 8px; padding: 12px 16px; z-index: 3000; background: #ffd060; color: #0a0a0a !important; transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+#main-content:focus { outline: none; }
+.mainLogo { line-height: 1.2; min-width: 0; }
+.character-open, .gallery-open { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.character-card h2 { margin: 0; font: inherit; }
+.character-name, .gallery-image-container, .character-image-container { display: block; }
+.character-card:focus-within, .gallery-card:focus-within { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.character-open:focus-visible, .gallery-open:focus-visible { outline-offset: -4px; }
+@media (max-width: 768px) {
+  .mainLogo { max-width: calc(100% - 56px); padding: 0; font-size: clamp(24px, 5vw, 36px); }
+  .mainMenu { max-width: calc(100vw - 32px); padding-bottom: env(safe-area-inset-bottom); }
 }

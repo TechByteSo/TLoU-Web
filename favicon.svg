@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>TLoU-Web — монограмма TLOU</title>
+  <rect width="32" height="32" rx="4" fill="#10120f"/>
+  <g fill="#e9e4d8">
+    <path d="M4 4h10v4h-3v7H7V8H4ZM18 4h4v7h6v4H18Z"/>
+    <path fill-rule="evenodd" d="M4 18h10v11H4Zm3 3v5h4v-5Z"/>
+    <path d="M18 18h4v7h2v-7h4v11H18Z"/>
+  </g>
+  <path d="m4 12 10-1m4 15 10-1" fill="none" stroke="#10120f" stroke-width=".65"/>
+</svg>

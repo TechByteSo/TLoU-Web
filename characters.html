@@ -1,32 +1,40 @@
 <!DOCTYPE html>
 <html lang="ru">
   <head>
-    <!-- Базовые настройки -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta charset="UTF-8" />
-    <title>Персонажи</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a">
+    <title>Персонажи — The Last of Us Part I</title>
+    <meta name="description" content="Джоэл, Элли и Томми: персонажи The Last of Us Part I. Карточки и описания — pet-project TechByteSo.">
+    <link rel="canonical" href="https://techbyteso.github.io/TLoU-Web/characters.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Персонажи — The Last of Us Part I">
+    <meta property="og:description" content="Джоэл, Элли и Томми: персонажи The Last of Us Part I. Карточки и описания.">
+    <meta property="og:url" content="https://techbyteso.github.io/TLoU-Web/characters.html">
+    <meta property="og:image" content="https://techbyteso.github.io/TLoU-Web/images/optimized/characters/Joel1-800.webp">
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 
     <!-- Preload критических изображений -->
-    <link rel="preload" as="image" href="images/Background/Webp/BlackWall.webp">
-    <link rel="preload" as="image" href="images/characters/Webp/Joel1.webp">
-    <link rel="preload" as="image" href="images/characters/Webp/Ellie1.webp">
-    <link rel="preload" as="image" href="images/characters/Webp/Tommy1.webp">
+    <link rel="preload" as="image" href="images/optimized/background/texture-1920.webp">
 
     <!-- Подключение CSS -->
     <link rel="stylesheet" href="styles/style.css"/>
     <link rel="stylesheet" href="styles/stylecharacters.css"/>
-  </head>
+    <link rel="stylesheet" href="styles/modal.css">
+    <noscript><style>.burger-btn{display:none!important}.mainMenu{position:static;width:auto;height:auto;visibility:visible;transform:none}.mainMenu ul{padding:0;flex-direction:row;flex-wrap:wrap}.main{position:static;flex-wrap:wrap}.mainMenu .menu-social{display:none!important}body{padding-top:0}</style></noscript>
+</head>
   <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <!-- Шапка сайта -->
     <header class="main">
       <div class="mainLogo"><a href="index.html">THE LAST OF US PART I</a></div>
-      <button type="button" class="burger-btn" aria-label="Открыть меню" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="burger-overlay" aria-hidden="true"></div>
-      <nav class="mainMenu" aria-label="Главное меню">
+      <button type="button" class="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+      <nav id="site-navigation" class="mainMenu" aria-label="Главное меню">
         <ul>
           <li><a href="index.html">ГЛАВНАЯ</a></li>
           <li><a href="characters.html" class="active">ПЕРСОНАЖИ</a></li>
@@ -38,8 +46,9 @@
         </div>
       </nav>
     </header>
+  <div class="burger-overlay" aria-hidden="true"></div>
 
-    <main class="page-main">
+    <main id="main-content" tabindex="-1" class="page-main">
     <!-- Заголовок страницы (как в галерее) -->
     <div class="characters-intro animate-fade-up">
       <h1>ПЕРСОНАЖИ</h1>
@@ -47,72 +56,47 @@
 
     <!-- Блок с персонажами -->
     <div class="characters-container">
-      <!-- Карточка персонажа 1 -->
       <div class="character-card">
-        <div class="character-image-container">
-          <picture>
-            <source srcset="images/characters/Webp/Joel1.webp" type="image/webp">
-            <img
-              src="images/characters/fallback/Joel1.png"
-              alt="Джоэл"
-              class="character-image"
-              loading="lazy"
-            />
-          </picture>
-        </div>
-        <h3 class="character-name">Джоэл</h3>
+        <h2><button type="button" class="character-open" data-character="Джоэл" aria-label="Подробнее о персонаже Джоэл" aria-haspopup="dialog">
+          <span class="character-image-container"><picture>
+            <source srcset="images/optimized/characters/Joel1-400.webp" type="image/webp">
+            <img src="images/optimized/characters/Joel1-400.jpg" alt="Джоэл" class="character-image" width="400" height="400">
+          </picture></span>
+          <span class="character-name">Джоэл</span>
+        </button></h2>
       </div>
-
-      <!-- Карточка персонажа 2 -->
       <div class="character-card">
-        <div class="character-image-container">
-          <picture>
-            <source srcset="images/characters/Webp/Ellie1.webp" type="image/webp">
-            <img
-              src="images/characters/fallback/Ellie1.png"
-              alt="Элли"
-              class="character-image"
-              loading="lazy"
-            />
-          </picture>
-        </div>
-        <h3 class="character-name">Элли</h3>
+        <h2><button type="button" class="character-open" data-character="Элли" aria-label="Подробнее о персонаже Элли" aria-haspopup="dialog">
+          <span class="character-image-container"><picture>
+            <source srcset="images/optimized/characters/Ellie1-400.webp" type="image/webp">
+            <img src="images/optimized/characters/Ellie1-400.jpg" alt="Элли" class="character-image" width="400" height="400">
+          </picture></span>
+          <span class="character-name">Элли</span>
+        </button></h2>
       </div>
-
-      <!-- Карточка персонажа 3 -->
       <div class="character-card">
-        <div class="character-image-container">
-          <picture>
-            <source srcset="images/characters/Webp/Tommy1.webp" type="image/webp">
-            <img
-              src="images/characters/fallback/Tommy1.png"
-              alt="Томми"
-              class="character-image"
-              loading="lazy"
-            />
-          </picture>
-        </div>
-        <h3 class="character-name">Томми</h3>
+        <h2><button type="button" class="character-open" data-character="Томми" aria-label="Подробнее о персонаже Томми" aria-haspopup="dialog">
+          <span class="character-image-container"><picture>
+            <source srcset="images/optimized/characters/Tommy1-400.webp" type="image/webp">
+            <img src="images/optimized/characters/Tommy1-400.jpg" alt="Томми" class="character-image" width="400" height="400">
+          </picture></span>
+          <span class="character-name">Томми</span>
+        </button></h2>
       </div>
     </div>
 
+
     <!-- Модальное окно персонажа -->
-    <div id="characterModal" class="modal">
+    <dialog id="characterModal" class="modal modal--character" aria-labelledby="modalCharacterName">
       <div class="modal-content">
-        <span class="close" aria-label="Закрыть модальное окно">&times;</span>
+        <button type="button" class="close" data-close aria-label="Закрыть модальное окно">&times;</button>
         <div class="modal-body">
           <div class="image-container">
-            <button class="nav-btn prev-btn" aria-label="Предыдущее изображение">⬅</button>
-            <img
-              id="modalCharacterImage"
-              src=""
-              alt="Персонаж"
-              class="modal-image"
-            />
-            <button class="nav-btn next-btn" aria-label="Следующее изображение">➡</button>
-            <div class="image-counter">
-              <span id="currentImage">1</span>/<span id="totalImages">3</span>
-            </div>
+            <button type="button" class="nav-btn prev-btn" aria-label="Предыдущее изображение">⬅</button>
+            <div class="viewer-picture"></div>
+            <button type="button" class="nav-btn next-btn" aria-label="Следующее изображение">➡</button>
+            <p class="image-counter" aria-live="polite" aria-atomic="true"><span id="currentImage">1</span>/<span id="totalImages">5</span></p>
+            <select class="character-picker" aria-label="Выбрать изображение персонажа"></select>
           </div>
           <div class="modal-text">
             <h2 id="modalCharacterName"></h2>
@@ -121,7 +105,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
     </main>
 
     <!-- Подвал сайта -->
@@ -129,33 +113,18 @@
       <div class="footer-content">
         <p>Pet-project by TechByteSo</p>
         <ul class="footer-links">
-          <li><a href="https://t.me/techbyteso">TELEGRAM</a></li>
-          <li><a href="https://github.com/TechByteSo">GITHUB</a></li>
-          <li><a href="#">ЕЩЁ ЧТО-ТО</a></li>
+          <li><a href="https://t.me/techbyteso" target="_blank" rel="noopener noreferrer">TELEGRAM</a></li>
+          <li><a href="https://github.com/TechByteSo" target="_blank" rel="noopener noreferrer">GITHUB</a></li>
         </ul>
       </div>
     </footer>
 
     <!-- Подключение JavaScript -->
-    <script src="scripts/menu.js"></script>
+    <script src="scripts/ui.js"></script>
+  <script src="scripts/menu.js"></script>
     <script src="scripts/characters.js"></script>
     <script src="scripts/page-transitions.js"></script>
-    
-    <!-- Обработка ошибок загрузки изображений -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const images = document.querySelectorAll('img');
-        images.forEach(img => {
-          img.addEventListener('error', function() {
-            console.error('Ошибка загрузки изображения:', this.src);
-            if (!this.src.includes('data:image')) {
-              this.onerror = null;
-              this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600"%3E%3Crect fill="%23333" width="800" height="600"/%3E%3Ctext fill="%23999" x="50%25" y="50%25" text-anchor="middle" dy=".3em" font-size="24"%3EИзображение не загружено%3C/text%3E%3C/svg%3E';
-              this.alt = 'Ошибка загрузки изображения';
-            }
-          });
-        });
-      });
-    </script>
+
+
   </body>
 </html>

@@ -3,26 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>The Last of Us Part I | Галерея</title>
-  
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Галерея скриншотов — The Last of Us Part I</title>
+  <meta name="description" content="Скриншоты The Last of Us Part I: галерея кадров из игры. Pet-project TechByteSo.">
+  <link rel="canonical" href="https://techbyteso.github.io/TLoU-Web/gallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Галерея — The Last of Us Part I">
+  <meta property="og:description" content="Скриншоты The Last of Us Part I: галерея кадров из игры.">
+  <meta property="og:url" content="https://techbyteso.github.io/TLoU-Web/gallery.html">
+  <meta property="og:image" content="https://techbyteso.github.io/TLoU-Web/images/optimized/gallery/1-1600.webp">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+
   <!-- Preload критических изображений -->
-  <link rel="preload" as="image" href="images/Background/Webp/BlackWall.webp">
-  <link rel="preload" as="image" href="images/Gallery/Webp/1.webp">
-  
+  <link rel="preload" as="image" href="images/optimized/background/texture-1920.webp">
+
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/stylegallery.css">
+  <link rel="stylesheet" href="styles/modal.css">
+  <noscript><style>.burger-btn{display:none!important}.mainMenu{position:static;width:auto;height:auto;visibility:visible;transform:none}.mainMenu ul{padding:0;flex-direction:row;flex-wrap:wrap}.main{position:static;flex-wrap:wrap}.mainMenu .menu-social{display:none!important}body{padding-top:0}</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <!-- Шапка сайта -->
   <header class="main">
     <div class="mainLogo"><a href="index.html">THE LAST OF US PART I</a></div>
-    <button type="button" class="burger-btn" aria-label="Открыть меню" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button type="button" class="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
     </button>
-    <div class="burger-overlay" aria-hidden="true"></div>
-    <nav class="mainMenu" aria-label="Главное меню">
+    <nav id="site-navigation" class="mainMenu" aria-label="Главное меню">
       <ul>
         <li><a href="index.html">ГЛАВНАЯ</a></li>
         <li><a href="characters.html">ПЕРСОНАЖИ</a></li>
@@ -34,8 +45,9 @@
       </div>
     </nav>
   </header>
+  <div class="burger-overlay" aria-hidden="true"></div>
 
-  <main class="page-main">
+  <main id="main-content" tabindex="-1" class="page-main">
   <!-- Заголовок галереи -->
   <div class="gallery-intro animate-fade-up">
     <h1>СКРИНШОТЫ ИГРЫ</h1>
@@ -43,198 +55,167 @@
 
   <!-- Галерея -->
   <div class="gallery-container">
-    <!-- Все карточки с data-index -->
-    <div class="gallery-card" data-index="0">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/1.webp" type="image/webp">
-          <img src="images/Gallery/fallback/1.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/1-1600" aria-label="Открыть скриншот 1" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/1-400.webp 400w, images/optimized/gallery/1-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/1-400.jpg" alt="The Last of Us — скриншот 1" loading="eager" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-    
-    <div class="gallery-card" data-index="1">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/2.webp" type="image/webp">
-          <img src="images/Gallery/fallback/2.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/2-1600" aria-label="Открыть скриншот 2" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/2-400.webp 400w, images/optimized/gallery/2-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/2-400.jpg" alt="The Last of Us — скриншот 2" loading="eager" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-    
-    <div class="gallery-card" data-index="2">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/3.webp" type="image/webp">
-          <img src="images/Gallery/fallback/3.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/3-1600" aria-label="Открыть скриншот 3" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/3-400.webp 400w, images/optimized/gallery/3-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/3-400.jpg" alt="The Last of Us — скриншот 3" loading="eager" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="3">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/4.webp" type="image/webp">
-          <img src="images/Gallery/fallback/4.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/4-1600" aria-label="Открыть скриншот 4" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/4-400.webp 400w, images/optimized/gallery/4-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/4-400.jpg" alt="The Last of Us — скриншот 4" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="4">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/5.webp" type="image/webp">
-          <img src="images/Gallery/fallback/5.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/5-1600" aria-label="Открыть скриншот 5" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/5-400.webp 400w, images/optimized/gallery/5-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/5-400.jpg" alt="The Last of Us — скриншот 5" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="5">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/6.webp" type="image/webp">
-          <img src="images/Gallery/fallback/6.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/6-1600" aria-label="Открыть скриншот 6" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/6-400.webp 400w, images/optimized/gallery/6-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/6-400.jpg" alt="The Last of Us — скриншот 6" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="6">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/7.webp" type="image/webp">
-          <img src="images/Gallery/fallback/7.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/7-1600" aria-label="Открыть скриншот 7" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/7-400.webp 400w, images/optimized/gallery/7-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/7-400.jpg" alt="The Last of Us — скриншот 7" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="7">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/8.webp" type="image/webp">
-          <img src="images/Gallery/fallback/8.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/8-1600" aria-label="Открыть скриншот 8" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/8-400.webp 400w, images/optimized/gallery/8-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/8-400.jpg" alt="The Last of Us — скриншот 8" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="8">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/9.webp" type="image/webp">
-          <img src="images/Gallery/fallback/9.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/9-1600" aria-label="Открыть скриншот 9" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/9-400.webp 400w, images/optimized/gallery/9-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/9-400.jpg" alt="The Last of Us — скриншот 9" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="9">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/10.webp" type="image/webp">
-          <img src="images/Gallery/fallback/10.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/10-1600" aria-label="Открыть скриншот 10" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/10-400.webp 400w, images/optimized/gallery/10-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/10-400.jpg" alt="The Last of Us — скриншот 10" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="10">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/11.webp" type="image/webp">
-          <img src="images/Gallery/fallback/11.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/11-1600" aria-label="Открыть скриншот 11" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/11-400.webp 400w, images/optimized/gallery/11-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/11-400.jpg" alt="The Last of Us — скриншот 11" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="11">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/12.webp" type="image/webp">
-          <img src="images/Gallery/fallback/12.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/12-1600" aria-label="Открыть скриншот 12" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/12-400.webp 400w, images/optimized/gallery/12-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/12-400.jpg" alt="The Last of Us — скриншот 12" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="12">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/13.webp" type="image/webp">
-          <img src="images/Gallery/fallback/13.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/13-1600" aria-label="Открыть скриншот 13" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/13-400.webp 400w, images/optimized/gallery/13-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/13-400.jpg" alt="The Last of Us — скриншот 13" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="13">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/14.webp" type="image/webp">
-          <img src="images/Gallery/fallback/14.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/14-1600" aria-label="Открыть скриншот 14" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/14-400.webp 400w, images/optimized/gallery/14-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/14-400.jpg" alt="The Last of Us — скриншот 14" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
-
-    <div class="gallery-card" data-index="14">
-      <div class="gallery-image-container">
-        <picture>
-          <source srcset="images/Gallery/Webp/15.webp" type="image/webp">
-          <img src="images/Gallery/fallback/15.png" alt="The Last of Us скриншот" loading="lazy">
-        </picture>
-      </div>
+    <div class="gallery-card">
+      <button type="button" class="gallery-open" data-image="images/optimized/gallery/15-1600" aria-label="Открыть скриншот 15" aria-haspopup="dialog">
+        <span class="gallery-image-container"><picture>
+          <source srcset="images/optimized/gallery/15-400.webp 400w, images/optimized/gallery/15-800.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" type="image/webp">
+          <img src="images/optimized/gallery/15-400.jpg" alt="The Last of Us — скриншот 15" loading="lazy" decoding="async" width="400" height="225">
+        </picture></span>
+      </button>
     </div>
   </div>
+
 
   <!-- Модальное окно для просмотра -->
-  <div id="screenshotModal" class="modal">
+  <dialog id="screenshotModal" class="modal modal--gallery" aria-label="Просмотр скриншота">
     <div class="modal-content">
-      <span class="close-btn" aria-label="Закрыть модальное окно">&times;</span>
-      <div class="modal-body">
-        <div class="image-container">
-          <button class="nav-btn prev-btn" aria-label="Предыдущее изображение">⬅</button>
-          <div class="slider-container">
-            <!-- Изображения будут добавлены через JS -->
-          </div>
-          <button class="nav-btn next-btn" aria-label="Следующее изображение">➡</button>
-          <div class="image-counter">
-            <span id="currentImage">1</span>/<span id="totalImages">15</span>
-          </div>
-        </div>
+      <button type="button" class="close-btn" data-close aria-label="Закрыть модальное окно">&times;</button>
+      <div class="image-container">
+        <button type="button" class="nav-btn prev-btn" aria-label="Предыдущее изображение">⬅</button>
+        <div class="viewer-picture"></div>
+        <button type="button" class="nav-btn next-btn" aria-label="Следующее изображение">➡</button>
+        <p class="image-counter" aria-live="polite" aria-atomic="true"><span id="currentImage">1</span></p>
+      </div>
+      <div class="gallery-mobile-controls">
+        <select class="gallery-picker" aria-label="Выбрать скриншот"></select>
+        <span class="gallery-gesture-hint">Листайте свайпом</span>
       </div>
     </div>
-  </div>
+  </dialog>
   </main>
 
    <!-- Кнопка прокрутки вверх -->
-  <button id="scrollToTopBtn" title="Наверх" aria-label="Прокрутить страницу вверх">⬆</button>
+  <button type="button" id="scrollToTopBtn" title="Наверх" aria-label="Прокрутить страницу вверх"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 11 6-6 6 6M12 5v14"/></svg></button>
 
   <!-- Подвал -->
   <footer>
     <div class="footer-content">
       <p>Pet-project by TechByteSo</p>
       <ul class="footer-links">
-        <li><a href="https://t.me/techbyteso">TELEGRAM</a></li>
-        <li><a href="https://github.com/TechByteSo">GITHUB</a></li>
-        <li><a href="#">ЕЩЁ ЧТО-ТО</a></li>
+        <li><a href="https://t.me/techbyteso" target="_blank" rel="noopener noreferrer">TELEGRAM</a></li>
+        <li><a href="https://github.com/TechByteSo" target="_blank" rel="noopener noreferrer">GITHUB</a></li>
       </ul>
     </div>
   </footer>
 
+  <script src="scripts/ui.js"></script>
   <script src="scripts/menu.js"></script>
   <script src="scripts/gallery.js"></script>
-  <script src="scripts/UpArrowG.js"></script>
+  <script src="scripts/UpArrow.js"></script>
   <script src="scripts/page-transitions.js"></script>
-  
-  <!-- Обработка ошибок загрузки изображений -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const images = document.querySelectorAll('img');
-      images.forEach(img => {
-        img.addEventListener('error', function() {
-          console.error('Ошибка загрузки изображения:', this.src);
-          if (!this.src.includes('data:image')) {
-            this.onerror = null;
-            this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600"%3E%3Crect fill="%23333" width="800" height="600"/%3E%3Ctext fill="%23999" x="50%25" y="50%25" text-anchor="middle" dy=".3em" font-size="24"%3EИзображение не загружено%3C/text%3E%3C/svg%3E';
-            this.alt = 'Ошибка загрузки изображения';
-          }
-        });
-      });
-    });
-  </script>
+
+
 </body>
 </html>

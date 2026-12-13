@@ -1,0 +1,298 @@
+{
+  "gallery/1-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/1-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/1-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/2-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/2-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/2-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/3-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/3-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/3-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/4-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/4-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/4-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/5-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/5-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/5-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/6-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/6-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/6-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/7-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/7-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/7-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/8-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/8-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/8-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/9-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/9-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/9-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/10-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/10-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/10-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/11-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/11-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/11-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/12-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/12-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/12-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/13-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/13-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/13-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/14-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/14-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/14-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "gallery/15-400": {
+    "width": 400,
+    "height": 225
+  },
+  "gallery/15-800": {
+    "width": 800,
+    "height": 450
+  },
+  "gallery/15-1600": {
+    "width": 1600,
+    "height": 900
+  },
+  "characters/Joel1-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Joel1-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Joel2-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Joel2-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Joel3-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Joel3-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Joel4-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Joel4-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Joel5-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Joel5-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Ellie1-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Ellie1-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Ellie2-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Ellie2-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Ellie3-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Ellie3-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Ellie4-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Ellie4-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Tommy1-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Tommy1-800": {
+    "width": 800,
+    "height": 800
+  },
+  "characters/Tommy2-400": {
+    "width": 400,
+    "height": 400
+  },
+  "characters/Tommy2-800": {
+    "width": 800,
+    "height": 800
+  },
+  "index/story-600": {
+    "width": 600,
+    "height": 338
+  },
+  "index/story-1200": {
+    "width": 1200,
+    "height": 675
+  },
+  "index/gameplay-600": {
+    "width": 600,
+    "height": 338
+  },
+  "index/gameplay-1200": {
+    "width": 1200,
+    "height": 675
+  },
+  "background/intro-800": {
+    "width": 800,
+    "height": 299
+  },
+  "background/intro-1920": {
+    "width": 1920,
+    "height": 717
+  },
+  "background/texture-1920": {
+    "width": 1920,
+    "height": 858
+  }
+}
