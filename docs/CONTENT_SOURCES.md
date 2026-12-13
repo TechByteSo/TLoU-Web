@@ -16,6 +16,7 @@
 
 - [Discover The Last of Us — PlayStation](https://www.playstation.com/en-us/the-last-of-us/).
 - [The Last of Us Part I — PlayStation](https://www.playstation.com/en-us/games/the-last-of-us-part-i/).
+- [The Last of Us Part I for PC — PlayStation](https://www.playstation.com/en-us/games/the-last-of-us-part-i/pc/).
 
 | Материал | Ключи оптимизированных копий | Источник |
 | --- | --- | --- |
@@ -24,11 +25,12 @@
 | Элли: основной портрет | `characters/Ellie1` | Discover The Last of Us: Meet the cast |
 | Элли: остальные кадры | `characters/Ellie2`–`Ellie4` | The Last of Us Part I: скриншоты и видеокадры |
 | Томми: оба изображения | `characters/Tommy1`, `characters/Tommy2` | Discover The Last of Us: Meet the cast |
-| Иллюстрация сюжета | `index/story` | Discover The Last of Us |
-| Иллюстрация геймплея | `index/gameplay` | The Last of Us Part I |
-| Постер и тёмный лесной фон | `background/intro`, `background/texture` | Discover The Last of Us |
+| Иллюстрация сюжета: поездка верхом на закате | `index/story` | The Last of Us Part I |
+| Иллюстрация геймплея: Джоэл отбивается от нападающего | `index/gameplay` | The Last of Us Part I for PC |
+| Полный постер без логотипа и его мобильный вариант | `background/intro`, `background/intro-mobile` | Discover The Last of Us |
+| Тёмный лесной фон | `background/texture` | Discover The Last of Us |
 
-В [манифесте источников](../images/sources/manifest.json) для каждого файла записаны точная ссылка на изображение, исходная страница, дата загрузки, размеры и SHA-256. Загруженные исходники сохранены в `images/sources/official/`. Квадратные версии изображений персонажей кадрируются при оптимизации; содержимое кадров не перерисовывается.
+В [манифесте источников](../images/sources/manifest.json) для каждого файла записаны точная ссылка на изображение, исходная страница, дата загрузки, размеры и SHA-256. Загруженные исходники сохранены в `images/sources/official/`. У основных портретов убраны прозрачные поля и тонкая рамка исходного изображения; прямоугольник `extract` указан в манифесте. Остальные фотографии сохраняют исходные пропорции. Мобильное кадрирование постера записано как `mobileExtract`; оно оставляет голову Элли целиком. Содержимое кадров не перерисовывается.
 
 Это неофициальный учебный фан-проект. Официальные изображения не являются работой автора сайта; указание источника не является отдельной лицензией на игровые материалы. Прежние файлы с неподтверждённым происхождением исключены из сборки и текущей версии репозитория; локальные копии и история Git сохранены.
 

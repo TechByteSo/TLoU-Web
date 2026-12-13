@@ -181,91 +181,91 @@
   },
   "characters/Joel1-400": {
     "width": 400,
-    "height": 400
+    "height": 650
   },
   "characters/Joel1-800": {
-    "width": 800,
-    "height": 800
+    "width": 670,
+    "height": 1088
   },
   "characters/Joel2-400": {
     "width": 400,
-    "height": 400
+    "height": 225
   },
   "characters/Joel2-800": {
     "width": 800,
-    "height": 800
+    "height": 450
   },
   "characters/Joel3-400": {
     "width": 400,
-    "height": 400
+    "height": 217
   },
   "characters/Joel3-800": {
     "width": 800,
-    "height": 800
+    "height": 434
   },
   "characters/Joel4-400": {
     "width": 400,
-    "height": 400
+    "height": 225
   },
   "characters/Joel4-800": {
     "width": 800,
-    "height": 800
+    "height": 450
   },
   "characters/Joel5-400": {
     "width": 400,
-    "height": 400
+    "height": 225
   },
   "characters/Joel5-800": {
     "width": 800,
-    "height": 800
+    "height": 450
   },
   "characters/Ellie1-400": {
     "width": 400,
-    "height": 400
+    "height": 650
   },
   "characters/Ellie1-800": {
-    "width": 800,
-    "height": 800
+    "width": 670,
+    "height": 1088
   },
   "characters/Ellie2-400": {
     "width": 400,
-    "height": 400
+    "height": 225
   },
   "characters/Ellie2-800": {
     "width": 800,
-    "height": 800
+    "height": 450
   },
   "characters/Ellie3-400": {
     "width": 400,
-    "height": 400
+    "height": 225
   },
   "characters/Ellie3-800": {
     "width": 800,
-    "height": 800
+    "height": 450
   },
   "characters/Ellie4-400": {
     "width": 400,
-    "height": 400
+    "height": 225
   },
   "characters/Ellie4-800": {
     "width": 800,
-    "height": 800
+    "height": 450
   },
   "characters/Tommy1-400": {
     "width": 400,
-    "height": 400
+    "height": 650
   },
   "characters/Tommy1-800": {
-    "width": 800,
-    "height": 800
+    "width": 670,
+    "height": 1088
   },
   "characters/Tommy2-400": {
     "width": 400,
-    "height": 400
+    "height": 217
   },
   "characters/Tommy2-800": {
     "width": 800,
-    "height": 800
+    "height": 435
   },
   "index/story-600": {
     "width": 600,
@@ -285,11 +285,15 @@
   },
   "background/intro-800": {
     "width": 800,
-    "height": 299
+    "height": 450
   },
   "background/intro-1920": {
     "width": 1920,
-    "height": 717
+    "height": 1080
+  },
+  "background/intro-mobile-800": {
+    "width": 800,
+    "height": 831
   },
   "background/texture-1920": {
     "width": 1920,

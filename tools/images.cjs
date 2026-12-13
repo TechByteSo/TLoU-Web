@@ -7,13 +7,15 @@ const output = path.join(root, 'images/optimized');
 
 async function generate() {
   const manifest = {};
-  async function variants(input, name, widths, crop) {
+  async function variants(input, name, widths, extract) {
     await fs.mkdir(path.dirname(path.join(output, name)), { recursive: true });
     for (const width of widths) {
       const base = `${name}-${width}`;
-      const source = sharp(path.join(root, input)).resize(crop
-        ? { width, height: width, fit: 'cover', position: crop, withoutEnlargement: true }
-        : { width, withoutEnlargement: true });
+      // Remove only documented source padding. Keep the photograph's proportions;
+      // card framing belongs to CSS, while dialogs retain the complete image.
+      const source = sharp(path.join(root, input));
+      if (extract) source.extract(extract);
+      source.resize({ width, withoutEnlargement: true });
       const info = await source.clone().webp({ quality: 82 }).toFile(path.join(output, `${base}.webp`));
       await source.clone().flatten({ background: '#0a0a0a' }).jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(output, `${base}.jpg`));
       manifest[base] = { width: info.width, height: info.height };
@@ -28,7 +30,10 @@ async function generate() {
     const widths = asset.key.startsWith('characters/') ? [400, 800]
       : asset.key.startsWith('index/') ? [600, 1200]
       : asset.key === 'background/intro' ? [800, 1920] : [1920];
-    await variants(`images/sources/${asset.file}`, asset.key, widths, asset.crop);
+    await variants(`images/sources/${asset.file}`, asset.key, widths, asset.extract);
+    if (asset.mobileExtract) {
+      await variants(`images/sources/${asset.file}`, `${asset.key}-mobile`, [800], asset.mobileExtract);
+    }
   }
   await fs.writeFile(path.join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   console.log('Images generated. All original files were preserved.');

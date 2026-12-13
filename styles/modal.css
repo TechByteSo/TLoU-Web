@@ -38,7 +38,8 @@
 .viewer-frame--pending { visibility: hidden; }
 .viewer-frame--outgoing { z-index: -1; }
 .viewer-picture img { display: block; width: 100%; border-radius: var(--radius-lg); background: var(--color-dark-bg); }
-.modal--character .viewer-picture img { height: min(580px, 70dvh); object-fit: cover; object-position: center 20%; }
+.modal--character .viewer-picture { background: #000; }
+.modal--character .viewer-picture img { height: min(580px, 70dvh); object-fit: contain; background: #000; }
 .modal-text { min-width: 0; overflow-wrap: anywhere; }
 .modal-text h2 { font-family: "Oswald-Bold", sans-serif; font-size: var(--font-size-2xl); color: var(--color-accent); letter-spacing: 2px; text-transform: uppercase; }
 .modal-text h3 { font-size: var(--font-size-md); font-weight: 400; color: var(--color-text-secondary); margin: 8px 0 24px; }

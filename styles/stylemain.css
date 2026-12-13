@@ -10,20 +10,24 @@
 
 /* ================= СЕКЦИЯ ВВЕДЕНИЯ ================= */
 .intro {
+  --intro-art: url(../images/optimized/background/intro-1920.webp);
+  --intro-art-height: 56.25vw;
   margin: 0;
   padding: var(--intro-padding-bottom) var(--spacing-container);
-  padding-top: var(--intro-padding-top);
+  /* Reserve the upper part of the artwork for Ellie's head. Text may grow
+     without enlarging the background or changing its crop. */
+  padding-top: max(240px, 30vw);
   padding-bottom: calc(var(--intro-padding-bottom) + env(safe-area-inset-bottom, 0px));
-  background-image: url(../images/optimized/background/intro-1920.webp);
+  background-image: linear-gradient(180deg, transparent 60%, var(--color-dark-bg) 100%), var(--intro-art);
   background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: 60% center;
+  background-color: #0a0a0a;
+  background-size: 100% var(--intro-art-height), 100% auto;
+  background-position: center top;
   position: relative;
   min-height: var(--intro-min-height);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   overflow: hidden;
 }
@@ -173,7 +177,9 @@ h1.Introduction {
 .imageL,
 .imageR {
   width: 100%;
-  height: clamp(350px, 50vh, 500px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  align-self: center;
   border-radius: var(--radius-2xl);
   overflow: hidden;
   background: transparent;
@@ -233,18 +239,19 @@ h1.Introduction {
 
 
 @media (max-width: 768px) {
- .intro { padding: 48px 16px 32px; min-height: 70dvh; background-attachment: scroll; background-image: url(../images/optimized/background/intro-800.webp); }
+ .intro { --intro-art: url(../images/optimized/background/intro-mobile-800.webp); --intro-art-height: calc(100vw * 27 / 26); padding: clamp(220px, 60vw, 460px) 16px 32px; min-height: 70dvh; }
  .intro-content { padding: 24px; gap: 16px; }
  .containerL, .containerR { padding: 0 16px; gap: 12px; margin: 24px auto; }
- .imageL, .imageR { height: auto; }
- .imageL img, .imageR img { height: auto; max-height: 400px; object-fit: contain; }
  .textL, .textR { padding: 24px; font-size: 16px; }
  .containerR .imageR { order: -1; }
  .containerL h2, .containerR h2 { font-size: clamp(24px, 6vw, 32px); overflow-wrap: anywhere; }
 }
 @media (min-width: 769px) and (max-width: 1024px) {
- .intro { min-height: 50dvh; padding: 48px 32px; background-attachment: scroll; }
+ .intro { min-height: 50dvh; padding: max(240px, 30vw) 32px 48px; }
  .containerL, .containerR { padding: 0 32px; gap: 24px; margin: 32px auto; }
+}
+@media (max-width: 768px) and (orientation: landscape) {
+ .intro { --intro-art: url(../images/optimized/background/intro-800.webp); --intro-art-height: 56.25vw; padding-top: max(180px, 30vw); }
 }
 @media (min-width: 1025px) { .intro-content { grid-template-columns: 1fr 1fr; align-items: center; } }
 @media (min-width: 1367px) { .containerL, .containerR { grid-template-columns: 1fr 1fr; align-items: stretch; } }

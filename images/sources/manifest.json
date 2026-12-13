@@ -12,18 +12,22 @@
       "file": "official/Joel1.png",
       "page": "https://www.playstation.com/en-us/the-last-of-us/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-hub-character-joel-en-23sept22?wid=1200&fmt=png-alpha",
-      "crop": "north",
       "sha256": "888a2baff658f1b5d28e62c30036a022b56e42e458b6067730bd4b778863c4fe",
       "width": 1200,
       "height": 1100,
-      "retrieved": "2026-12-13"
+      "retrieved": "2026-12-13",
+      "extract": {
+        "left": 265,
+        "top": 6,
+        "width": 670,
+        "height": 1088
+      }
     },
     {
       "key": "characters/Joel2",
       "file": "official/Joel2.jpg",
       "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-screenshot-03-en-17may22?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "attention",
       "sha256": "d4062464598b14dabc547aede0fd9ff8c7b65f73af60b68a084f3e7fc57550ab",
       "width": 1600,
       "height": 900,
@@ -34,7 +38,6 @@
       "file": "official/Joel3.jpg",
       "page": "https://www.playstation.com/en-us/the-last-of-us/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/tlou-hub-horizontal-joel-en-08sept23?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "attention",
       "sha256": "0a7269038df41753aec4040e9429cbf30449792aef6a4a2e82a1679e792b2063",
       "width": 1600,
       "height": 868,
@@ -45,7 +48,6 @@
       "file": "official/Joel4.jpg",
       "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-joel-frame-still-en-08jun22?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "attention",
       "sha256": "64e8d831ebbf9212a807a90705393ce3a2d9c2b4ab8e11279a6f63a8dc5f1130",
       "width": 1600,
       "height": 900,
@@ -56,7 +58,6 @@
       "file": "official/Joel5.jpg",
       "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-screenshot-06-en-17may22?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "east",
       "sha256": "a5eba0e1afc54249f9791e6907c176e9a9afed5e24e8477700c0338b408c9be5",
       "width": 1600,
       "height": 900,
@@ -67,18 +68,22 @@
       "file": "official/Ellie1.png",
       "page": "https://www.playstation.com/en-us/the-last-of-us/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-hub-character-ellie-02-en-08sept23?wid=1200&fmt=png-alpha",
-      "crop": "north",
       "sha256": "badf6fce8dd07a5da3f13cd378748276061f30b8dadab704b9301c5784504d5c",
       "width": 1200,
       "height": 1100,
-      "retrieved": "2026-12-13"
+      "retrieved": "2026-12-13",
+      "extract": {
+        "left": 265,
+        "top": 6,
+        "width": 670,
+        "height": 1088
+      }
     },
     {
       "key": "characters/Ellie2",
       "file": "official/Ellie2.jpg",
       "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-screenshot-05-en-17may22?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "attention",
       "sha256": "e13f4265527810cca7623d88651a0be213ad3cd4f86083d7b6b87143ab780bc4",
       "width": 1600,
       "height": 900,
@@ -89,7 +94,6 @@
       "file": "official/Ellie3.jpg",
       "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-screenshot-04-en-17may22?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "attention",
       "sha256": "1e84720f03aad282961353c0aef726c616468f5b038b200de8141123208bc6e7",
       "width": 1600,
       "height": 900,
@@ -100,7 +104,6 @@
       "file": "official/Ellie4.jpg",
       "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-ellie-frame-still-en-08jun22?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "attention",
       "sha256": "5bfc90db8b97facf0f71d123f02547a1d9747c4d43bef952d008473a42260150",
       "width": 1600,
       "height": 900,
@@ -111,18 +114,22 @@
       "file": "official/Tommy1.png",
       "page": "https://www.playstation.com/en-us/the-last-of-us/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-hub-character-tommy-03-en-18nov22?wid=1200&fmt=png-alpha",
-      "crop": "north",
       "sha256": "53cce715f29e21de418ec2c5036d7e0155b22b7192e78d905ada99388a6a18f3",
       "width": 1200,
       "height": 1100,
-      "retrieved": "2026-12-13"
+      "retrieved": "2026-12-13",
+      "extract": {
+        "left": 265,
+        "top": 6,
+        "width": 670,
+        "height": 1088
+      }
     },
     {
       "key": "characters/Tommy2",
       "file": "official/Tommy2.jpg",
       "page": "https://www.playstation.com/en-us/the-last-of-us/",
       "url": "https://gmedia.playstation.com/is/image/SIEPDC/tlou-hub-horizontal-tommy-en-08sept23.png?wid=1600&fmt=jpeg&qlt=95",
-      "crop": "attention",
       "sha256": "53a15b70bf59967aa3252fc7c93cbaab141b6be2d900f266ee1a58babc1cd84b",
       "width": 1600,
       "height": 869,
@@ -131,32 +138,38 @@
     {
       "key": "index/story",
       "file": "official/story.jpg",
-      "page": "https://www.playstation.com/en-us/the-last-of-us/",
-      "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-hub-background-desktop-01-en-20sep22?wid=1920&fmt=jpeg&qlt=95",
-      "sha256": "27d37eb593463eef60c2da75a9bc9c2cf01d7886e09b7c66f4d9988334af04c9",
-      "width": 1920,
-      "height": 1080,
+      "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
+      "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-screenshot-10-en-17may22?wid=1600&fmt=jpeg&qlt=95",
+      "sha256": "e3c5305cd50f016d1d23bcbeee92abce62924331ff56c7bc1c7247b446eac120",
+      "width": 1600,
+      "height": 900,
       "retrieved": "2026-12-13"
     },
     {
       "key": "index/gameplay",
       "file": "official/gameplay.jpg",
-      "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
-      "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-screenshot-02-en-17may22?wid=1920&fmt=jpeg&qlt=95",
-      "sha256": "99ef309a12d7273fe6bdde8723365e2c0caaed2fdac36ca6051f5d00ef0a5199",
-      "width": 1920,
-      "height": 1080,
+      "page": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/pc/",
+      "url": "https://gmedia.playstation.com/is/image/SIEPDC/the-last-of-us-part-i-pc-screenshot-03-en-09mar23?wid=1600&fmt=jpeg&qlt=95",
+      "sha256": "d01ec966f023d507e61c5f2ac9bee6140606f248fbea20ff13a34ae747f3df76",
+      "width": 1600,
+      "height": 900,
       "retrieved": "2026-12-13"
     },
     {
       "key": "background/intro",
       "file": "official/intro.jpg",
       "page": "https://www.playstation.com/en-us/the-last-of-us/",
-      "url": "https://gmedia.playstation.com/is/image/SIEPDC/The-Last-of-Us-Part-1-hub-hero-banner-desktop-01-en-20sep22?wid=1920&fmt=jpeg&qlt=95",
-      "sha256": "7078a18ff906a850ec32963467cc7a11d9c64ce278ce8504b9251170199587fe",
+      "url": "https://gmedia.playstation.com/is/image/SIEPDC/tlou-part-i-keyart-no-logo-01-en-14jul22?wid=1920&fmt=jpeg&qlt=95",
+      "sha256": "c88b96ffa4ca1bf0202092ceb5c35c0668fa07755b5ca422ae48c7494266bb85",
       "width": 1920,
-      "height": 717,
-      "retrieved": "2026-12-13"
+      "height": 1080,
+      "retrieved": "2026-12-13",
+      "mobileExtract": {
+        "left": 640,
+        "top": 0,
+        "width": 1040,
+        "height": 1080
+      }
     },
     {
       "key": "background/texture",
