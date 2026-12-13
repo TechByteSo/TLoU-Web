@@ -66,7 +66,10 @@
     "browsers": [
       "Chromium",
       "Firefox"
-    ]
+    ],
+    "sourceFallbackRegression": 2,
+    "ciLinux": 52,
+    "live": 52
   },
   "images": {
     "authorScreenshots": 15,
@@ -74,43 +77,49 @@
   },
   "runs": [
     {
-      "time": "2026-12-13T17:24:25.652Z",
+      "time": "2026-12-13T17:35:40.929Z",
       "scores": {
         "performance": 100,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
-      "lcp": 1577.9124000000002,
+      "lcp": 1576.65195,
       "cls": 0.003304154997054607,
       "tbt": 0,
-      "bytes": 467138
+      "bytes": 467195
     },
     {
-      "time": "2026-12-13T17:24:33.073Z",
+      "time": "2026-12-13T17:35:48.635Z",
       "scores": {
         "performance": 100,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
-      "lcp": 1577.90055,
+      "lcp": 1576.65735,
       "cls": 0.003304154997054607,
       "tbt": 0,
-      "bytes": 467138
+      "bytes": 467195
     },
     {
-      "time": "2026-12-13T17:24:40.486Z",
+      "time": "2026-12-13T17:35:56.075Z",
       "scores": {
         "performance": 100,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
-      "lcp": 1576.6327499999998,
+      "lcp": 1576.68165,
       "cls": 0.003304154997054607,
       "tbt": 0,
-      "bytes": 467138
+      "bytes": 467195
     }
-  ]
+  ],
+  "applicationCommit": "0ec38548d20e7209fa87230648599e47746e5f91",
+  "deployment": {
+    "status": "success",
+    "url": "https://techbyteso.github.io/TLoU-Web/",
+    "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49141400847"
+  }
 }

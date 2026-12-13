@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-13T17:44:42.835Z",
+  "base": "https://techbyteso.github.io/TLoU-Web/",
+  "applicationCommit": "0ec38548d20e7209fa87230648599e47746e5f91",
+  "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49141400847",
+  "pages": [
+    {
+      "name": "index.html",
+      "status": 200,
+      "canonical": "https://techbyteso.github.io/TLoU-Web/",
+      "ogImage": "https://techbyteso.github.io/TLoU-Web/images/optimized/background/intro-1920.webp",
+      "ogStatus": 200,
+      "ogType": "image/webp",
+      "scripts": [
+        {
+          "src": "scripts/ui.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/menu.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/scroll.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/UpArrow.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/page-transitions.min.js",
+          "matchesLocal": true
+        }
+      ]
+    },
+    {
+      "name": "characters.html",
+      "status": 200,
+      "canonical": "https://techbyteso.github.io/TLoU-Web/characters.html",
+      "ogImage": "https://techbyteso.github.io/TLoU-Web/images/optimized/characters/Joel1-800.webp",
+      "ogStatus": 200,
+      "ogType": "image/webp",
+      "scripts": [
+        {
+          "src": "scripts/ui.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/menu.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/characters.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/page-transitions.min.js",
+          "matchesLocal": true
+        }
+      ]
+    },
+    {
+      "name": "gallery.html",
+      "status": 200,
+      "canonical": "https://techbyteso.github.io/TLoU-Web/gallery.html",
+      "ogImage": "https://techbyteso.github.io/TLoU-Web/images/optimized/gallery/1-1600.webp",
+      "ogStatus": 200,
+      "ogType": "image/webp",
+      "scripts": [
+        {
+          "src": "scripts/ui.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/menu.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/gallery.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/UpArrow.min.js",
+          "matchesLocal": true
+        },
+        {
+          "src": "scripts/page-transitions.min.js",
+          "matchesLocal": true
+        }
+      ]
+    }
+  ],
+  "browserTests": {
+    "command": "npm run test:live",
+    "passed": 52,
+    "browsers": [
+      "Chromium",
+      "Firefox"
+    ]
+  },
+  "physicalPhone": {
+    "status": "awaiting-author-confirmation"
+  },
+  "specialRoutes": [
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "contentType": "image/svg+xml"
+    },
+    {
+      "path": "robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml"
+    },
+    {
+      "path": "missing/nested/page",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}
