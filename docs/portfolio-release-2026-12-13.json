@@ -68,8 +68,8 @@
       "Firefox"
     ],
     "sourceFallbackRegression": 2,
-    "ciLinux": null,
-    "live": null
+    "ciLinux": 52,
+    "live": 52
   },
   "images": {
     "authorScreenshots": 15,
@@ -183,9 +183,10 @@
       "bytes": 538899
     }
   ],
-  "applicationCommit": null,
+  "applicationCommit": "240a8ade6b0303feb28f3b62535d00b1af96623b",
   "deployment": {
-    "status": "awaiting-ci",
-    "url": "https://techbyteso.github.io/TLoU-Web/"
+    "status": "success",
+    "url": "https://techbyteso.github.io/TLoU-Web/",
+    "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49150499726"
   }
 }

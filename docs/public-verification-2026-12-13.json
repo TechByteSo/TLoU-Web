@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-13T17:44:42.835Z",
+  "date": "2026-12-13T19:13:27.230Z",
   "base": "https://techbyteso.github.io/TLoU-Web/",
-  "applicationCommit": "0ec38548d20e7209fa87230648599e47746e5f91",
-  "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49141400847",
+  "applicationCommit": "240a8ade6b0303feb28f3b62535d00b1af96623b",
+  "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49150499726",
   "pages": [
     {
       "name": "index.html",
@@ -14,22 +14,39 @@
       "scripts": [
         {
           "src": "scripts/ui.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/menu.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/scroll.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/UpArrow.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/page-transitions.min.js",
+          "status": 200,
+          "matchesLocal": true
+        }
+      ],
+      "styles": [
+        {
+          "src": "styles/style.min.css",
+          "status": 200,
+          "matchesLocal": true
+        },
+        {
+          "src": "styles/stylemain.min.css",
+          "status": 200,
           "matchesLocal": true
         }
       ]
@@ -44,18 +61,39 @@
       "scripts": [
         {
           "src": "scripts/ui.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/menu.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/characters.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/page-transitions.min.js",
+          "status": 200,
+          "matchesLocal": true
+        }
+      ],
+      "styles": [
+        {
+          "src": "styles/style.min.css",
+          "status": 200,
+          "matchesLocal": true
+        },
+        {
+          "src": "styles/stylecharacters.min.css",
+          "status": 200,
+          "matchesLocal": true
+        },
+        {
+          "src": "styles/modal.min.css",
+          "status": 200,
           "matchesLocal": true
         }
       ]
@@ -70,38 +108,106 @@
       "scripts": [
         {
           "src": "scripts/ui.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/menu.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/gallery.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/UpArrow.min.js",
+          "status": 200,
           "matchesLocal": true
         },
         {
           "src": "scripts/page-transitions.min.js",
+          "status": 200,
+          "matchesLocal": true
+        }
+      ],
+      "styles": [
+        {
+          "src": "styles/style.min.css",
+          "status": 200,
+          "matchesLocal": true
+        },
+        {
+          "src": "styles/stylegallery.min.css",
+          "status": 200,
+          "matchesLocal": true
+        },
+        {
+          "src": "styles/modal.min.css",
+          "status": 200,
           "matchesLocal": true
         }
       ]
     }
   ],
-  "browserTests": {
-    "command": "npm run test:live",
-    "passed": 52,
-    "browsers": [
-      "Chromium",
-      "Firefox"
-    ]
-  },
-  "physicalPhone": {
-    "status": "awaiting-author-confirmation"
-  },
+  "images": [
+    {
+      "src": "images/optimized/background/intro-1920.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/background/intro-800.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/background/intro-mobile-800.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/index/story-1200.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/index/gameplay-1200.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/characters/Joel1-400.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/characters/Joel1-800.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/characters/Ellie1-400.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/characters/Ellie1-800.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/characters/Tommy1-400.webp",
+      "status": 200,
+      "matchesLocal": true
+    },
+    {
+      "src": "images/optimized/characters/Tommy1-800.webp",
+      "status": 200,
+      "matchesLocal": true
+    }
+  ],
   "specialRoutes": [
     {
       "path": "favicon.svg",
@@ -123,5 +229,22 @@
       "status": 404,
       "contentType": "text/html; charset=utf-8"
     }
-  ]
+  ],
+  "browserTests": {
+    "command": "npm run test:live",
+    "passed": 52,
+    "browsers": [
+      "Chromium",
+      "Firefox"
+    ]
+  },
+  "physicalPhone": {
+    "status": "awaiting-author-confirmation"
+  },
+  "initialBrowserAttempt": {
+    "passed": 46,
+    "failed": 6,
+    "evidence": "Browser traces recorded HTTP 200 with zero-length bodies for 404.html and gallery/3-1600.webp/.jpg. Subsequent direct requests returned complete files matching the local build.",
+    "unchangedBuildRetested": true
+  }
 }
