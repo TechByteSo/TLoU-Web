@@ -30,6 +30,11 @@ const { chromium } = require('@playwright/test');
         });
         await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished.catch(() => {}))));
         await page.screenshot({ path: path.join(directory, `${name}-${label}.jpg`), fullPage: true, type: 'jpeg', quality: 85 });
+        if (name === 'index' && label === 'mobile') {
+          await page.locator('.burger-btn').click();
+          await page.screenshot({ path: path.join(directory, 'menu-mobile.jpg'), type: 'jpeg', quality: 85 });
+          await page.keyboard.press('Escape');
+        }
         if (name !== 'index') {
           const type = name === 'characters' ? 'character' : 'gallery';
           await page.locator(`.${type}-open`).first().click();
@@ -40,7 +45,7 @@ const { chromium } = require('@playwright/test');
         }
       }
     }
-    console.log('Saved ten screenshots in docs/screenshots.');
+    console.log('Saved eleven screenshots in docs/screenshots.');
   } finally {
     await browser?.close();
     server.kill();

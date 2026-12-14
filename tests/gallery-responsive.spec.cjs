@@ -1,5 +1,14 @@
 const { test, expect } = require('@playwright/test');
 
+async function expectOutsidePhoto(control, picture) {
+  const [button, image] = await Promise.all([control.boundingBox(), picture.boundingBox()]);
+  expect(button).not.toBeNull();
+  expect(image).not.toBeNull();
+  const overlaps = button.x < image.x + image.width && button.x + button.width > image.x
+    && button.y < image.y + image.height && button.y + button.height > image.y;
+  expect(overlaps, 'Frame controls must not cover the character photograph').toBe(false);
+}
+
 test('gallery: phones and tablets use the available screen without controls covering the image', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -88,7 +97,10 @@ test('viewers: a large touch tablet hides navigation arrows on both pages', asyn
         expect(box.width).toBe(1366);
         expect(box.height).toBe(1024);
       } else {
-        await expect(dialog.getByRole('combobox', { name: 'Выбрать изображение персонажа' })).toBeVisible();
+        const picker = dialog.getByRole('combobox', { name: 'Выбрать изображение персонажа' });
+        await expect(picker).toBeVisible();
+        await expect(dialog.locator('.viewer-picture')).not.toHaveAttribute('aria-busy', 'true');
+        await expectOutsidePhoto(picker, dialog.locator('.viewer-picture'));
       }
       await page.keyboard.press('Tab');
       expect(await dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
@@ -108,6 +120,8 @@ test('characters: tap selection follows each character, keyboard input and reope
   for (const [name, total] of [['Джоэл', 5], ['Элли', 4], ['Томми', 2]]) {
     const opener = page.locator(`.character-open[data-character="${name}"]`);
     await opener.click();
+    await expect(dialog.locator('.viewer-picture')).not.toHaveAttribute('aria-busy', 'true');
+    await expectOutsidePhoto(picker, dialog.locator('.viewer-picture'));
     await expect(picker.locator('option')).toHaveCount(total);
     await expect(picker).toHaveValue('0');
     await close.focus();
@@ -126,4 +140,6 @@ test('characters: tap selection follows each character, keyboard input and reope
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(picker).toBeHidden();
   await expect(dialog.locator('.next-btn')).toBeVisible();
+  await expect(dialog.locator('.viewer-picture')).not.toHaveAttribute('aria-busy', 'true');
+  await expectOutsidePhoto(dialog.locator('.image-counter'), dialog.locator('.viewer-picture'));
 });

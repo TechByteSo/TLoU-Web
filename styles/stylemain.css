@@ -101,7 +101,7 @@ h1.Introduction {
 
 .IntroText {
   font-family: "Roboto-Regular", sans-serif;
-  color: var(--color-text-secondary);
+  color: var(--color-text-body);
   font-size: var(--font-size-md);
   margin: 0;
   padding: 0;
@@ -216,7 +216,7 @@ h1.Introduction {
 .textR {
   font-size: var(--font-size-base);
   font-family: "Roboto-Regular", sans-serif;
-  color: var(--color-text-secondary);
+  color: var(--color-text-body);
   text-align: left;
   line-height: 1.7;
   padding: var(--spacing-md);

@@ -2,7 +2,7 @@
 
 Учебный многостраничный фан-сайт об игре: описание сюжета и геймплея, персонажи и галерея скриншотов. Написан на **HTML5, CSS3 и JavaScript**, без фреймворка и серверной части.
 
-**Статус:** актуальное демо опубликовано на GitHub Pages. Финальная сборка прошла 52 браузерные проверки локально, в GitHub Actions на Linux и по публичному адресу в Chromium и Firefox.
+**Статус:** актуальное демо опубликовано на GitHub Pages. Результаты браузерных проверок и условия их проведения: [VERIFICATION.md](docs/VERIFICATION.md).
 
 **[Открыть демо](https://techbyteso.github.io/TLoU-Web/)** · [Персонажи](https://techbyteso.github.io/TLoU-Web/characters.html) · [Галерея](https://techbyteso.github.io/TLoU-Web/gallery.html)
 
@@ -10,7 +10,7 @@
 
 - Главная страница с атмосферным оформлением и адаптивными блоками.
 - Карточки Джоэла, Элли и Томми с описаниями и просмотром изображений.
-- Выбор изображения персонажа нажатием на номер кадра на телефонах и планшетах.
+- Выбор изображения персонажа по номеру в отдельной строке над фотографией, доступный нажатием на телефонах и планшетах.
 - Галерея из 15 скриншотов с циклическим переключением.
 - Плавная смена изображений после загрузки нового кадра, без пустого промежутка.
 - Полноэкранный просмотр галереи на телефонах и планшетах: свайпы и выбор кадра по номеру, без стрелок поверх снимка.
@@ -26,7 +26,7 @@
 | --- | --- |
 | ![Главная на компьютере](docs/screenshots/index-desktop.jpg) | ![Главная на смартфоне](docs/screenshots/index-mobile.jpg) |
 
-[Персонажи](docs/screenshots/characters-desktop.jpg) · [Галерея](docs/screenshots/gallery-desktop.jpg) · [Модальное окно на смартфоне](docs/screenshots/character-dialog-mobile.jpg) · [Просмотр галереи на смартфоне](docs/screenshots/gallery-dialog-mobile.jpg)
+[Персонажи](docs/screenshots/characters-desktop.jpg) · [Галерея](docs/screenshots/gallery-desktop.jpg) · [Мобильное меню](docs/screenshots/menu-mobile.jpg) · [Модальное окно на смартфоне](docs/screenshots/character-dialog-mobile.jpg) · [Просмотр галереи на смартфоне](docs/screenshots/gallery-dialog-mobile.jpg)
 
 ## Запуск
 
@@ -79,7 +79,7 @@ npm run test:dist
 
 `npm run test:live` запускает те же проверки против опубликованного сайта.
 
-`npm run screenshots` сохраняет десять скриншотов существующей сборки в `docs/screenshots/`.
+`npm run screenshots` сохраняет одиннадцать скриншотов существующей сборки в `docs/screenshots/`, включая мобильное меню.
 
 ## Структура
 

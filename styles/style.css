@@ -73,6 +73,7 @@ select:focus-visible,
   --color-border-hover: #5a5a5a;
   --color-text-primary: #ffffff;
   --color-text-secondary: #cccccc;
+  --color-text-body: #ededed;
   --color-text-muted: #888888;
   --color-accent: #ffd060;
   --color-accent-hover: #ffb020;
@@ -605,26 +606,23 @@ footer p {
     min-width: 44px;
     min-height: 44px;
     border-radius: 8px;
+    padding: 0;
+    color: var(--color-text-primary);
     background-color: rgba(255, 255, 255, 0.06);
-    transition: transform 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
-    filter: brightness(0) invert(1);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
-  .mainMenu .menu-social a:hover {
+  .mainMenu .menu-social a svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+  .mainMenu .menu-social a:hover,
+  .mainMenu .menu-social a:focus-visible {
     transform: scale(1.1);
+    color: var(--color-accent);
     background-color: rgba(255, 208, 96, 0.15);
-    filter: brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(30deg);
-  }
-  .mainMenu .menu-social .menu-social-icon-telegram {
-    background-image: url("../images/Icons/telegram_black.svg");
-    background-size: 28px 28px;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-  .mainMenu .menu-social .menu-social-icon-github {
-    background-image: url("../images/Icons/github_icon_128500.svg");
-    background-size: 28px 28px;
-    background-position: center;
-    background-repeat: no-repeat;
   }
 }
 
