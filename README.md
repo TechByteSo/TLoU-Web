@@ -2,7 +2,7 @@
 
 Учебный многостраничный фан-сайт об игре: описание сюжета и геймплея, персонажи и галерея скриншотов. Написан на **HTML5, CSS3 и JavaScript**, без фреймворка и серверной части.
 
-**Статус:** актуальное демо опубликовано на GitHub Pages. Результаты браузерных проверок и условия их проведения: [VERIFICATION.md](docs/VERIFICATION.md).
+**Статус:** готов к демонстрации в портфолио. Демо опубликовано на GitHub Pages, мобильные исправления приняты автором на Samsung S25. Результаты проверок: [VERIFICATION.md](docs/VERIFICATION.md).
 
 **[Открыть демо](https://techbyteso.github.io/TLoU-Web/)** · [Персонажи](https://techbyteso.github.io/TLoU-Web/characters.html) · [Галерея](https://techbyteso.github.io/TLoU-Web/gallery.html)
 

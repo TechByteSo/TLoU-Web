@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-14",
+  "scope": "Final local production build including mobile readability fixes and transparent tap highlights",
+  "applicationCommit": "a4c3e6c09440c7e614f771ad86f24f46ff326da5",
+  "lighthouseVersion": "13.8.0",
+  "settings": {
+    "output": [
+      "json"
+    ],
+    "maxWaitForFcp": 30000,
+    "maxWaitForLoad": 45000,
+    "pauseAfterFcpMs": 1000,
+    "pauseAfterLoadMs": 1000,
+    "networkQuietThresholdMs": 1000,
+    "cpuQuietThresholdMs": 1000,
+    "formFactor": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+    "auditMode": false,
+    "gatherMode": false,
+    "clearStorageTypes": [
+      "file_systems",
+      "shader_cache",
+      "service_workers",
+      "cache_storage"
+    ],
+    "disableStorageReset": false,
+    "debugNavigation": false,
+    "channel": "cli",
+    "usePassiveGathering": false,
+    "disableFullPageScreenshot": false,
+    "skipAboutBlank": false,
+    "blankPage": "about:blank",
+    "ignoreStatusCode": false,
+    "locale": "en-US",
+    "blockedUrlPatterns": null,
+    "additionalTraceCategories": null,
+    "extraHeaders": null,
+    "precomputedLanternData": null,
+    "onlyAudits": null,
+    "onlyCategories": [
+      "performance",
+      "accessibility",
+      "best-practices",
+      "seo"
+    ],
+    "skipAudits": null
+  },
+  "runs": [
+    {
+      "time": "2026-12-14T10:05:28.311Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp": 2415,
+      "cls": 0.003304154997054607,
+      "tbt": 0,
+      "bytes": 539522
+    },
+    {
+      "time": "2026-12-14T10:05:35.693Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp": 2415,
+      "cls": 0.003304154997054607,
+      "tbt": 0,
+      "bytes": 539522
+    },
+    {
+      "time": "2026-12-14T10:05:43.160Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp": 2415,
+      "cls": 0,
+      "tbt": 0,
+      "bytes": 539522
+    }
+  ],
+  "tests": {
+    "localChromium": 26,
+    "ciLinux": 52,
+    "liveChromium": 26,
+    "localFirefox": "Browser executable fails to launch on this Windows host (spawn UNKNOWN); Firefox is verified by Linux CI.",
+    "mobileFixesCommit": "afc784f271ddb933060974c2eb8c1729de5a239d",
+    "localFocusedChromium": 3,
+    "liveFocusedChromium": 3
+  },
+  "images": {
+    "authorGalleryScreenshots": 15,
+    "authorCharacterScreenshots": 11,
+    "officialSourceAssets": 4
+  },
+  "deviceReview": {
+    "device": "Samsung S25",
+    "status": "passed"
+  },
+  "deployment": {
+    "status": "success",
+    "url": "https://techbyteso.github.io/TLoU-Web/",
+    "workflow": "https://github.com/TechByteSo/TLoU-Web/actions/runs/49260990178"
+  },
+  "dependenciesAudit": {
+    "date": "2026-12-14",
+    "knownVulnerabilities": 0
+  }
+}
