@@ -31,6 +31,12 @@ html {
 }
 
 /* Видимый фокус с клавиатуры (WCAG) */
+a,
+button,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
