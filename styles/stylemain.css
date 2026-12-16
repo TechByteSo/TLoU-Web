@@ -123,15 +123,6 @@ h1.Introduction {
   width: 100%;
   opacity: 1;
   transform: none;
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.content-block.visible,
-.containerL.visible,
-.containerR.visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Отступы между контейнерами */

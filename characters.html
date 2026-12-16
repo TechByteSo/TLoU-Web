@@ -89,13 +89,15 @@
     <!-- Модальное окно персонажа -->
     <dialog id="characterModal" class="modal modal--character" aria-labelledby="modalCharacterName">
       <div class="modal-content">
-        <button type="button" class="close" data-close aria-label="Закрыть модальное окно">&times;</button>
-        <div class="character-image-controls">
-          <label for="character-image-picker">Изображение</label>
-          <p class="image-counter" aria-live="polite" aria-atomic="true"><span id="currentImage">1</span>/<span id="totalImages">5</span></p>
-          <select id="character-image-picker" class="character-picker" aria-label="Выбрать изображение персонажа"></select>
+        <div class="character-modal-header">
+          <button type="button" class="close" data-close aria-label="Закрыть модальное окно">&times;</button>
+          <div class="character-image-controls">
+            <label for="character-image-picker">Изображение</label>
+            <p class="image-counter" aria-live="polite" aria-atomic="true"><span id="currentImage">1</span>/<span id="totalImages">5</span></p>
+            <select id="character-image-picker" class="character-picker" aria-label="Выбрать изображение персонажа"></select>
+          </div>
         </div>
-        <div class="modal-body">
+        <div class="modal-body" tabindex="0" role="region" aria-label="Изображение и описание персонажа">
           <div class="image-container">
             <button type="button" class="nav-btn prev-btn" aria-label="Предыдущее изображение">⬅</button>
             <div class="viewer-picture"></div>

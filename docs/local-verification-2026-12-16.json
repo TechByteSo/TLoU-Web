@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-16",
+  "scope": "Local uncommitted source and production build; not published",
+  "sourceChromium": {
+    "startTime": "2026-12-16T11:08:52.703Z",
+    "duration": 30712.362,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "distChromium": {
+    "startTime": "2026-12-16T11:08:15.752Z",
+    "duration": 30599.593,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "menuMatrix": {
+    "viewportProfiles": 24,
+    "pages": 4,
+    "rootFontScales": [
+      1.25,
+      1.5,
+      2
+    ],
+    "observations": 190,
+    "flags": [],
+    "errors": []
+  },
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "160.0.8195.19",
+      "available": true
+    },
+    {
+      "name": "msedge",
+      "version": "159.0.4402.55",
+      "available": true
+    }
+  ],
+  "fullSizeImagesDecoded": 26,
+  "productionFilesChecked": 180,
+  "brokenAssets": [],
+  "documentationFilesChecked": 8,
+  "brokenDocumentationLinks": [],
+  "removedUnusedFonts": 19,
+  "unusedFontBytesRemoved": 3155676,
+  "removedScripts": [
+    "scripts/UpArrowG.js",
+    "scripts/minify.js",
+    "scripts/scroll.js"
+  ],
+  "cssJsBytes": {
+    "source": 63053,
+    "minified": 43253
+  },
+  "npmAudit": {
+    "command": "npm audit --omit=optional",
+    "vulnerabilities": 0
+  },
+  "limitations": [
+    "Firefox not rerun locally; earlier Windows launch failed with spawn UNKNOWN",
+    "Safari, screen reader and physical phone not retested",
+    "No fresh Lighthouse measurements",
+    "Public site remains the previous release"
+  ]
+}

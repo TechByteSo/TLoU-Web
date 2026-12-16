@@ -287,7 +287,8 @@ ul {
 
 .mainMenu {
   font-family: "Roboto-Regular", sans-serif;
-  flex-shrink: 0;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .mainMenu ul {
@@ -428,6 +429,12 @@ footer p {
 
 /* ================= УНИФИЦИРОВАННЫЕ БРЕЙКПОИНТЫ ================= */
 /* Mobile First подход */
+
+/* Enlarged text can move navigation to a second row without clipping links. */
+@media (min-width: 769px) {
+  .main { flex-wrap: wrap; }
+  .mainMenu { max-width: 100%; margin-left: auto; }
+}
 
 /* Планшеты и выше */
 @media (min-width: 768px) {

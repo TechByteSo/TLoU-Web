@@ -1,6 +1,66 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
+test('navigation remains reachable with enlarged text above the mobile breakpoint', async ({ page }) => {
+  await page.setViewportSize({ width: 769, height: 1024 });
+  for (const file of ['index.html', 'characters.html', 'gallery.html', '404.html']) {
+    await page.goto(file);
+    await page.evaluate(() => document.fonts.ready);
+    for (const size of [24, 32]) {
+      await page.addStyleTag({ content: `html { font-size: ${size}px !important; }` });
+      for (const link of await page.locator('.mainMenu ul a').all()) {
+        await expect(link).toBeInViewport({ ratio: 1 });
+        const bounds = await link.boundingBox();
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(769);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await expect.poll(async () => page.locator('header').evaluate(el => el.getBoundingClientRect().bottom)
+        .then(async bottom => bottom <= await page.locator('main').evaluate(el => el.getBoundingClientRect().top + scrollY + 1))).toBe(true);
+    }
+  }
+});
+
+test('404 mobile menu displays both social icons', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('404.html');
+  await page.locator('.burger-btn').click();
+  for (const name of ['Telegram', 'GitHub']) {
+    const icon = page.locator('.menu-social').getByRole('link', { name });
+    await expect(icon.locator('svg path')).toBeVisible();
+    expect(await icon.locator('svg').evaluate(el => getComputedStyle(el).fill)).toBe('rgb(255, 255, 255)');
+  }
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.burger-btn')).toBeFocused();
+});
+
+test('character close button stays clickable after scrolling every biography', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[320, 568], [360, 780], [568, 320], [768, 1024], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('characters.html');
+    for (const opener of await page.locator('.character-open').all()) {
+      await opener.click();
+      const dialog = page.locator('dialog');
+      await expect(dialog.locator('.viewer-picture')).not.toHaveAttribute('aria-busy', 'true');
+      const body = dialog.locator('.modal-body');
+      await body.focus();
+      await page.keyboard.press('End');
+      await expect.poll(() => body.evaluate(el => el.scrollTop + el.clientHeight >= el.scrollHeight - 1)).toBe(true);
+      const close = dialog.locator('[data-close]');
+      await expect(close).toBeInViewport({ ratio: 1 });
+      expect(await close.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        const target = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return el === target || el.contains(target);
+      })).toBe(true);
+      await close.click();
+      await expect(dialog).toBeHidden();
+      await expect(opener).toBeFocused();
+    }
+  }
+});
+
 for (const width of [320, 390, 768, 1024, 1280]) {
   test(`pages fit at ${width}px and load without errors`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

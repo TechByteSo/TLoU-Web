@@ -110,6 +110,33 @@ test('viewers: a large touch tablet hides navigation arrows on both pages', asyn
   } finally { await context.close(); }
 });
 
+test('characters: screenshots fill their frame without cropping or letterbox bands', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('characters.html');
+    const dialog = page.locator('dialog');
+    for (const opener of await page.locator('.character-open').all()) {
+      await opener.click();
+      const total = await dialog.locator('.character-picker option').count();
+      for (let index = 0; index < total; index++) {
+        await expect(dialog.locator('#currentImage')).toHaveText(String(index + 1));
+        await expect(dialog.locator('.viewer-picture')).not.toHaveAttribute('aria-busy', 'true');
+        const dimensions = await dialog.locator('.viewer-frame img').evaluate(image => {
+          const frame = image.closest('.viewer-picture').getBoundingClientRect();
+          const bounds = image.getBoundingClientRect();
+          return { width: bounds.width, height: bounds.height, ratio: image.naturalWidth / image.naturalHeight, frameWidth: frame.width, frameHeight: frame.height };
+        });
+        expect(Math.abs(dimensions.height - dimensions.width / dimensions.ratio)).toBeLessThan(1);
+        expect(Math.abs(dimensions.frameWidth - dimensions.width)).toBeLessThan(1);
+        expect(Math.abs(dimensions.frameHeight - dimensions.height)).toBeLessThan(1);
+        if (index + 1 < total) await page.keyboard.press('ArrowRight');
+      }
+      await dialog.locator('[data-close]').click();
+    }
+  }
+});
+
 test('characters: tap selection follows each character, keyboard input and reopening', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -125,6 +152,8 @@ test('characters: tap selection follows each character, keyboard input and reope
     await expect(picker.locator('option')).toHaveCount(total);
     await expect(picker).toHaveValue('0');
     await close.focus();
+    await page.keyboard.press('Shift+Tab');
+    await expect(dialog.locator('.modal-body')).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(picker).toBeFocused();
     await picker.selectOption({ value: String(total - 1) });
